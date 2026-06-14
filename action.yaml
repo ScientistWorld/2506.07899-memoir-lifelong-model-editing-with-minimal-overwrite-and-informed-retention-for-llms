@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: pending
 gpus: 1
 test: false
-milestone: secondary_claims
-notes: "Reached secondary_claims. Main compact ZsRE/Qwen MEMOIR result: reliability 1.00, generalization 0.882, locality 1.00, average 0.961. Conditional-activation ablation ran: no-KA reliability 1.00, generalization 0.614, locality 1.00, average 0.871, reproducing the secondary generalization/average drop while locality did not drop under the reduced preservation metric."
+milestone: core_claim_plus
+notes: ""
