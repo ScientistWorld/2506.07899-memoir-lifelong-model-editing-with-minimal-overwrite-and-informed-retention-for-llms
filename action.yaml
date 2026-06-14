@@ -31,4 +31,5 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "GPU smoke test: prepare ZsRE, run no-edit baseline, execute compact MEMOIR edit loop on 5 examples, evaluate outputs, and validate scores."
+milestone: core_claim
+notes: "10-edit GPU follow-up: rerun no-edit baseline and MEMOIR with updated locality-preservation evaluator to test an additional setting beyond the 5-edit core claim."
