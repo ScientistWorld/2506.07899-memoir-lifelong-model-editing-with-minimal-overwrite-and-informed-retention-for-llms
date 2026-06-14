@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 1
-test: true
-milestone: core_claim_plus
-notes: "Run the packaged MEMOIR reproduction plus the new conditional-activation ablation on the compact 24-edit ZsRE/Qwen setting. Expected output: scores.json includes both main and ablation experiments; if supported, next turn can mark secondary_claims."
+test: false
+milestone: secondary_claims
+notes: "Reached secondary_claims. Main compact ZsRE/Qwen MEMOIR result: reliability 1.00, generalization 0.882, locality 1.00, average 0.961. Conditional-activation ablation ran: no-KA reliability 1.00, generalization 0.614, locality 1.00, average 0.871, reproducing the secondary generalization/average drop while locality did not drop under the reduced preservation metric."

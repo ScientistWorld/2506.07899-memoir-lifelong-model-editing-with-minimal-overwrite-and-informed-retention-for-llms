@@ -15,11 +15,12 @@
 - Re-evaluated with the preservation locality metric: reliability 1.00, generalization 1.00, locality 1.00, average 1.00. This reaches `core_claim` on the reduced 5-edit Qwen setting.
 - Completed GPU follow-up `0b4f1884-0b4` on 10 edits. No-edit baseline averaged 0.284 edit accuracy and 0.296 rephrase accuracy; MEMOIR scored reliability 1.00, generalization 1.00, locality 1.00, average 1.00.
 - Completed GPU run `ebb1ce53-242` on the full compact 24-edit stream. No-edit baseline averaged 0.355 edit accuracy, 0.335 rephrase accuracy, locality 1.00, and average 0.563; MEMOIR scored reliability 1.00, generalization 0.882, locality 1.00, average 0.961.
+- Completed GPU job `a1d5f340-78e` for the conditional-activation ablation. Main MEMOIR again scored reliability 1.00, generalization 0.882, locality 1.00, average 0.961. The no-conditional-activation ablation scored reliability 1.00, generalization 0.614, locality 1.00, average 0.871.
 
 ## Remaining
 
-- The compact gym is packaged and validated at `core_claim_plus`.
-- A conditional-activation ablation has been added to the code and scoring schema. The next submitted job will run it and, if the ablation supports the paper's Table 5 claim, can raise the milestone to `secondary_claims`.
+- The compact gym is packaged and validated at `secondary_claims`.
+- The conditional-activation ablation supports the paper's secondary claim for paraphrase generalization and average score, but does not reproduce the locality degradation in this reduced Qwen setting.
 - Remaining extensions would add the paper's TopHash ablations, longer edit streams, or other datasets such as SelfCheckGPT and RippleEdits.
 
 ## Issues

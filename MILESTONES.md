@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -16,5 +16,10 @@
 - Ran the compact 24-edit stream.
 - MEMOIR achieved reliability 1.00, generalization 0.882, locality 1.00, average 0.961, supporting the lifelong editing claim on an additional setting.
 
+### [2026-06-14 04:49] - secondary_claims
+- Added and ran the paper's conditional-activation ablation on the compact 24-edit ZsRE/Qwen stream.
+- The ablation preserved edited-prompt reliability but reduced rephrase generalization from 0.882 to 0.614 and average score from 0.961 to 0.871, supporting the paper's claim that inference-time mask matching is important.
+- The reduced setting did not reproduce the paper's locality drop for this ablation; locality preservation remained 1.00 under the compact Qwen preservation metric.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `secondary_claims`.
