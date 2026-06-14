@@ -24,4 +24,4 @@
 - `python validate.py --compare` passed all scoring and structure checks.
 
 ## Stop Justification
-- Stopped at `secondary_claims`. The packaged gym implements and validates the core MEMOIR method plus a conditional-activation ablation on a reduced but non-trivial ZsRE/Qwen setting. Further progress would require broader datasets or closer full-scale LLaMA-3-8B/1000-edit runs beyond the compact reproduction target.
+- Completed at milestone `secondary_claims`.
