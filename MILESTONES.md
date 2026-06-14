@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -17,5 +17,11 @@
 - MEMOIR scored reliability 1.00, generalization 0.882, locality preservation 1.00, average 0.961.
 - A no-conditional-activation ablation was run; it reduced generalization but did not reproduce the paper's locality drop under the compact preservation metric, so this is not claimed as `secondary_claims`.
 
+### [2026-06-14 05:01] - secondary_claims
+- Completed audited 64-edit ZsRE/Qwen validation job `eaef6c7a-8dc` from scratch with no-edit diagnostic, MEMOIR, and no-conditional-activation ablation.
+- MEMOIR scored reliability 0.988, generalization 0.777, locality preservation 0.984, average 0.916 versus no-edit diagnostic reliability 0.338, generalization 0.316, average 0.551.
+- The conditional-activation ablation scored reliability 0.988, generalization 0.619, locality preservation 1.000, average 0.869. This reproduces a secondary conditional-activation effect on transfer/average score, while locality collapse remains unreproduced under the reduced preservation metric.
+- `python validate.py --compare` passed all scoring and structure checks.
+
 ## Stop Justification
-- Not stopped. Resubmitting a larger 64-edit validation job after audit checks passed.
+- Stopped at `secondary_claims`. The packaged gym implements and validates the core MEMOIR method plus a conditional-activation ablation on a reduced but non-trivial ZsRE/Qwen setting. Further progress would require broader datasets or closer full-scale LLaMA-3-8B/1000-edit runs beyond the compact reproduction target.

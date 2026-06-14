@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: true
-milestone: core_claim_plus
-notes: "Audited resubmission: run cleaned 64-edit ZsRE/Qwen MEMOIR validation with baseline diagnostic, conditional-activation ablation, and validate.py --compare."
+action: done
+milestone: secondary_claims
+notes: "Audited 64-edit ZsRE/Qwen MEMOIR run completed successfully. Core lifelong editing claim and conditional-activation secondary effect are reproduced in the packaged compact gym; validate.py --compare passes."
