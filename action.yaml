@@ -27,9 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
+action: done
 gpus: 1
 test: true
-milestone: none
 milestone: core_claim_plus
-notes: "24-edit GPU run over the full compact ZsRE stream to test MEMOIR beyond the 10-edit core-claim-plus setting."
+notes: "Completed MEMOIR reproduction at core_claim_plus: 24-edit compact ZsRE run scored reliability 1.00, generalization 0.882, locality 1.00, average 0.961; environment, scripts, evaluator, and docs are packaged."
