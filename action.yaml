@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: done
 gpus: 1
 test: false
-milestone: core_claim
-notes: ""
+milestone: core_claim_plus
+notes: "Packaged MEMOIR reproduction reached core_claim_plus on compact ZsRE/Qwen sequential editing: no-edit baseline average 0.563 versus MEMOIR average 0.961 with reliability 1.00, generalization 0.882, locality 1.00."
