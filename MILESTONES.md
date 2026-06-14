@@ -18,4 +18,4 @@
 - A no-conditional-activation ablation was run; it reduced generalization but did not reproduce the paper's locality drop under the compact preservation metric, so this is not claimed as `secondary_claims`.
 
 ## Stop Justification
-- Not stopped. Preparing a larger 64-edit validation job.
+- Not stopped. Resubmitting a larger 64-edit validation job after audit checks passed.

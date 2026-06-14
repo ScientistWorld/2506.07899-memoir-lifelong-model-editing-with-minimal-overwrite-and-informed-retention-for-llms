@@ -16,6 +16,8 @@
 
 ## Results
 
+- Audit on 2026-06-14 confirmed the implementation is a reduced-scale but real MEMOIR pipeline rather than a surrogate: residual memory on one MLP projection, TopHash masking, sequential residual-only SGD edits, and stored-mask conditional activation are present.
+- Audit checks passed locally: `bash scripts/evaluate.sh`, `python validate.py --compare`, Python compilation, method/eval separation, and 64-edit ZsRE preparation.
 - Completed GPU smoke run `9e8f6175-007` on 5 edits. The method executed end to end and produced `outputs/memoir_qwen/predictions.json`.
 - With the initial route-activation locality diagnostic, MEMOIR reached reliability 1.00, generalization 1.00, locality 0.40, average 0.80. Artifact inspection showed unrelated prompt token accuracy did not degrade relative to pre-edit, so the evaluator now scores locality as preservation versus pre-edit behavior.
 - Re-evaluated with the preservation locality metric: reliability 1.00, generalization 1.00, locality 1.00, average 1.00. This reaches `core_claim` on the reduced 5-edit Qwen setting.
@@ -34,6 +36,7 @@
 
 - The original LLaMA-3-8B 1,000-edit setting is larger than this compact gym. The packaged reproduction uses Qwen2.5-1.5B-Instruct and 24 ZsRE edits.
 - Current submitted validation target increases the compact stream to 64 edits while keeping the same Qwen model and MEMOIR procedure.
+- The previous 64-edit submit request did not leave a new job artifact in `jobs/`, so it is being resubmitted with the same tested script.
 
 ## Deviations from Paper
 

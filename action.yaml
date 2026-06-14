@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim_plus
-notes: "Run cleaned 64-edit ZsRE/Qwen MEMOIR validation with baseline diagnostic, conditional-activation ablation, and validate.py --compare."
+notes: "Audited resubmission: run cleaned 64-edit ZsRE/Qwen MEMOIR validation with baseline diagnostic, conditional-activation ablation, and validate.py --compare."
