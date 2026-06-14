@@ -34,4 +34,4 @@ if [ ! -e data/downloads/models/Qwen2.5-1.5B-Instruct ]; then
     --local-dir-use-symlinks False
 fi
 
-python data/prepare_zsre.py --n-edits 24 --n-background 32
+python data/prepare_zsre.py --n-edits "${N_EDITS:-24}" --n-background 32

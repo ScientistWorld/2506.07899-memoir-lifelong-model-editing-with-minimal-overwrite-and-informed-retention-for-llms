@@ -35,6 +35,7 @@ class MemoirConfig:
     max_length: int = 96
     seed: int = 7
     dtype: str = "bfloat16"
+    conditional_activation: bool = True
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -119,8 +120,12 @@ class MemoirDownProjAdapter(nn.Module):
         else:
             assert self.inference_prompt_end is not None
             current = self.compute_mask(x, self.inference_prompt_end)
-            routed, overlap, match_index = self.route_mask(current)
-            route = {"overlap": overlap, "match_index": match_index, "activated": routed is not None}
+            if self.cfg.conditional_activation:
+                routed, overlap, match_index = self.route_mask(current)
+                route = {"overlap": overlap, "match_index": match_index, "activated": routed is not None}
+            else:
+                routed = current
+                route = {"overlap": 1.0, "match_index": -1, "activated": True}
             if routed is None:
                 return torch.zeros(x.shape[:-1] + (self.base.out_features,), dtype=x.dtype, device=x.device), route
 
@@ -272,6 +277,11 @@ def main() -> None:
     parser.add_argument("--tau", type=float, default=0.30)
     parser.add_argument("--n-iter", type=int, default=12)
     parser.add_argument("--augmentation-count", type=int, default=2)
+    parser.add_argument(
+        "--disable-conditional-activation",
+        action="store_true",
+        help="Ablation: use the current prompt's TopHash mask directly at inference instead of mask matching/deactivation.",
+    )
     args = parser.parse_args()
 
     cfg = MemoirConfig(
@@ -281,6 +291,7 @@ def main() -> None:
         tau=args.tau,
         n_iter=args.n_iter,
         augmentation_count=args.augmentation_count,
+        conditional_activation=not args.disable_conditional_activation,
     )
     random.seed(cfg.seed)
     torch.manual_seed(cfg.seed)

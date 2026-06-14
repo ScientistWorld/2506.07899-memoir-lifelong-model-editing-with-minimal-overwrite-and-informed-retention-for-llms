@@ -35,6 +35,7 @@ def summarize(path: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--memoir", default="outputs/memoir_qwen/predictions.json")
+    parser.add_argument("--memoir-no-ka", default="outputs/memoir_qwen_no_ka/predictions.json")
     parser.add_argument("--baseline", default="outputs/no_edit_qwen/predictions.json")
     parser.add_argument("--scores", default="scoring/scores.json")
     parser.add_argument("--include-baseline", action="store_true")
@@ -46,7 +47,17 @@ def main() -> None:
     if Path(args.memoir).exists():
         results["memoir_qwen"] = summarize(Path(args.memoir))
 
-    scores = {"experiments": {"zsre_qwen_lifelong_edits": {"results": results}}}
+    experiments = {"zsre_qwen_lifelong_edits": {"results": results}}
+    no_ka_path = Path(args.memoir_no_ka)
+    if Path(args.memoir).exists() and no_ka_path.exists():
+        experiments["conditional_activation_ablation"] = {
+            "results": {
+                "memoir_qwen": summarize(Path(args.memoir)),
+                "memoir_qwen_no_ka": summarize(no_ka_path),
+            }
+        }
+
+    scores = {"experiments": experiments}
     Path(args.scores).write_text(json.dumps(scores, indent=2))
     print(json.dumps(scores, indent=2))
 

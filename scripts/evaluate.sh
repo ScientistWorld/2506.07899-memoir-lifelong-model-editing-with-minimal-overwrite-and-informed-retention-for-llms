@@ -28,5 +28,6 @@ mkdir -p scoring
 
 python eval/evaluate_outputs.py \
   --memoir outputs/memoir_qwen/predictions.json \
+  --memoir-no-ka outputs/memoir_qwen_no_ka/predictions.json \
   --baseline outputs/no_edit_qwen/predictions.json \
   --scores scoring/scores.json

@@ -26,4 +26,5 @@ export AUGMENTATION_COUNT="${AUGMENTATION_COUNT:-2}"
 
 bash scripts/baseline.sh
 bash scripts/method.sh
+bash scripts/ablation_no_ka.sh
 bash scripts/evaluate.sh

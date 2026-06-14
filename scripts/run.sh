@@ -19,7 +19,8 @@ export TOP_K="${TOP_K:-1024}"
 export TAU="${TAU:-0.30}"
 export AUGMENTATION_COUNT="${AUGMENTATION_COUNT:-1}"
 
-python data/prepare_zsre.py --n-edits 24 --n-background 32
+python data/prepare_zsre.py --n-edits "$N_EDITS" --n-background 32
 bash scripts/baseline.sh
 bash scripts/method.sh
+bash scripts/ablation_no_ka.sh
 python validate.py --compare

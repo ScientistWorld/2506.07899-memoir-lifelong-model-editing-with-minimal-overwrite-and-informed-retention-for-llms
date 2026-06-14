@@ -19,6 +19,7 @@
 ## Remaining
 
 - The compact gym is packaged and validated at `core_claim_plus`.
+- A conditional-activation ablation has been added to the code and scoring schema. The next submitted job will run it and, if the ablation supports the paper's Table 5 claim, can raise the milestone to `secondary_claims`.
 - Remaining extensions would add the paper's TopHash ablations, longer edit streams, or other datasets such as SelfCheckGPT and RippleEdits.
 
 ## Issues

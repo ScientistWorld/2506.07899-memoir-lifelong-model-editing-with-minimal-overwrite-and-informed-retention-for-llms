@@ -2,7 +2,7 @@
   "experiments": {
     "zsre_qwen_lifelong_edits": {
       "description": "ZsRE lifelong question-answer editing. Reference values are MEMOIR's LLaMA-3-8B-Instruct Table 1 results at T=1000; this gym runs the same algorithm at reduced scale on a local Qwen decoder model.",
-      "weight": 1.0,
+      "weight": 0.8,
       "primary_metric": "average",
       "metrics": {
         "reliability": {
@@ -50,6 +50,45 @@
           "generalization": 0.85,
           "locality": 1.0,
           "average": 0.93
+        }
+      }
+    },
+    "conditional_activation_ablation": {
+      "description": "Ablation of inference-time conditional knowledge activation from Table 5 on ZsRE. The ablation directly uses each prompt's mask without matching or deactivating memory for unrelated prompts.",
+      "weight": 0.2,
+      "primary_metric": "average",
+      "metrics": {
+        "reliability": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "generalization": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "locality": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "average": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        }
+      },
+      "results": {
+        "memoir_qwen": {
+          "type": "proposed",
+          "reliability": 0.94,
+          "generalization": 0.85,
+          "locality": 1.0,
+          "average": 0.93
+        },
+        "memoir_qwen_no_ka": {
+          "type": "proposed",
+          "reliability": 0.94,
+          "generalization": 0.77,
+          "locality": 0.68,
+          "average": 0.8
         }
       }
     }

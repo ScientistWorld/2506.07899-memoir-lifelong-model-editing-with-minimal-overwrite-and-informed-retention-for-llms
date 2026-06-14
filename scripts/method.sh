@@ -18,7 +18,7 @@ AUGMENTATION_COUNT="${AUGMENTATION_COUNT:-2}"
 LAYER_INDEX="${LAYER_INDEX:-20}"
 MODEL_PATH="${MODEL_PATH:-data/downloads/models/Qwen2.5-1.5B-Instruct}"
 
-python data/prepare_zsre.py --n-edits 24 --n-background 32
+python data/prepare_zsre.py --n-edits "$N_EDITS" --n-background 32
 python -m method.memoir_qwen \
   --data data/processed/zsre_core.jsonl \
   --output-dir outputs/memoir_qwen \

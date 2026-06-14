@@ -20,7 +20,7 @@ cd /home/user
 N_EDITS="${N_EDITS:-24}"
 MODEL_PATH="${MODEL_PATH:-data/downloads/models/Qwen2.5-1.5B-Instruct}"
 
-python data/prepare_zsre.py --n-edits 24 --n-background 32
+python data/prepare_zsre.py --n-edits "$N_EDITS" --n-background 32
 python -m baseline.no_edit_qwen \
   --data data/processed/zsre_core.jsonl \
   --output-dir outputs/no_edit_qwen \
