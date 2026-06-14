@@ -4,9 +4,9 @@
       "results": {
         "memoir_qwen": {
           "reliability": 1.0,
-          "generalization": 1.0,
+          "generalization": 0.8819444452722868,
           "locality": 1.0,
-          "average": 1.0
+          "average": 0.9606481484240956
         }
       }
     }
