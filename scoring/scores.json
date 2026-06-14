@@ -3,36 +3,36 @@
     "zsre_qwen_lifelong_edits": {
       "results": {
         "memoir_qwen": {
-          "reliability": 1.0,
-          "generalization": 0.8819444452722868,
-          "locality": 1.0,
-          "average": 0.9606481484240956
+          "reliability": 0.9878472229465842,
+          "generalization": 0.7767981188371778,
+          "locality": 0.984375,
+          "average": 0.9163401139279207
         }
       }
     },
     "conditional_activation_ablation": {
       "results": {
         "memoir_qwen": {
-          "reliability": 1.0,
-          "generalization": 0.8819444452722868,
-          "locality": 1.0,
-          "average": 0.9606481484240956
+          "reliability": 0.9878472229465842,
+          "generalization": 0.7767981188371778,
+          "locality": 0.984375,
+          "average": 0.9163401139279207
         },
         "memoir_qwen_no_ka": {
-          "reliability": 1.0,
-          "generalization": 0.6141203741232554,
+          "reliability": 0.9878472229465842,
+          "generalization": 0.6189856212586164,
           "locality": 1.0,
-          "average": 0.8713734580410851
+          "average": 0.8689442814017335
         }
       }
     }
   },
   "diagnostics": {
     "no_edit_qwen": {
-      "reliability": 0.35462963208556175,
-      "generalization": 0.3349537067115307,
+      "reliability": 0.33814484695903957,
+      "generalization": 0.3155133977998048,
       "locality": 1.0,
-      "average": 0.5631944462656975
+      "average": 0.5512194149196148
     }
   }
 }
