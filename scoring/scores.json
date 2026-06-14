@@ -26,5 +26,13 @@
         }
       }
     }
+  },
+  "diagnostics": {
+    "no_edit_qwen": {
+      "reliability": 0.35462963208556175,
+      "generalization": 0.3349537067115307,
+      "locality": 1.0,
+      "average": 0.5631944462656975
+    }
   }
 }

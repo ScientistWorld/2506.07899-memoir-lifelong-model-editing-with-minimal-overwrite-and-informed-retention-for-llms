@@ -38,12 +38,13 @@ def main() -> None:
     parser.add_argument("--memoir-no-ka", default="outputs/memoir_qwen_no_ka/predictions.json")
     parser.add_argument("--baseline", default="outputs/no_edit_qwen/predictions.json")
     parser.add_argument("--scores", default="scoring/scores.json")
-    parser.add_argument("--include-baseline", action="store_true")
+    parser.add_argument("--skip-baseline", action="store_true")
     args = parser.parse_args()
 
+    diagnostics = {}
+    if not args.skip_baseline and Path(args.baseline).exists():
+        diagnostics["no_edit_qwen"] = summarize(Path(args.baseline))
     results = {}
-    if args.include_baseline and Path(args.baseline).exists():
-        results["no_edit_qwen"] = summarize(Path(args.baseline))
     if Path(args.memoir).exists():
         results["memoir_qwen"] = summarize(Path(args.memoir))
 
@@ -58,6 +59,8 @@ def main() -> None:
         }
 
     scores = {"experiments": experiments}
+    if diagnostics:
+        scores["diagnostics"] = diagnostics
     Path(args.scores).write_text(json.dumps(scores, indent=2))
     print(json.dumps(scores, indent=2))
 

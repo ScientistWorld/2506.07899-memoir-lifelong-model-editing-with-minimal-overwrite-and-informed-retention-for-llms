@@ -24,6 +24,8 @@ export TOP_K="${TOP_K:-1024}"
 export TAU="${TAU:-0.30}"
 export AUGMENTATION_COUNT="${AUGMENTATION_COUNT:-2}"
 
+rm -rf outputs/no_edit_qwen outputs/memoir_qwen outputs/memoir_qwen_no_ka
+
 bash scripts/baseline.sh
 bash scripts/method.sh
 bash scripts/ablation_no_ka.sh
