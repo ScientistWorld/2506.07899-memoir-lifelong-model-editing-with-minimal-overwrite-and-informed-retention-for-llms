@@ -35,5 +35,10 @@
 - No-edit baseline averaged 0.284 edit token accuracy and 0.296 rephrase token accuracy.
 - MEMOIR scored reliability 1.00, generalization 1.00, locality 1.00, average 1.00 on the 10-edit setting.
 
+### [2026-06-14 05:09] - core_claim_plus
+- GPU job `ebb1ce53-242` completed successfully on the full compact 24-edit ZsRE stream.
+- No-edit baseline averaged 0.355 edit token accuracy and 0.335 rephrase token accuracy.
+- MEMOIR scored reliability 1.00, generalization 0.882, locality 1.00, average 0.961.
+
 ## Stop Justification
-- Not stopped.
+- Stopped at `core_claim_plus`: the actual MEMOIR algorithm runs end to end and supports the central reliability/generalization/locality claim on two additional reduced-scale settings, including the full compact 24-edit stream packaged with the gym. Remaining paper coverage would require adding separate ablation and multi-dataset experiments beyond the current compact environment.

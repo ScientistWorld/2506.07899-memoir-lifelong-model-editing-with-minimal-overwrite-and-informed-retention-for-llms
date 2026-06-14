@@ -14,19 +14,20 @@
 - With the initial route-activation locality diagnostic, MEMOIR reached reliability 1.00, generalization 1.00, locality 0.40, average 0.80. Artifact inspection showed unrelated prompt token accuracy did not degrade relative to pre-edit, so the evaluator now scores locality as preservation versus pre-edit behavior.
 - Re-evaluated with the preservation locality metric: reliability 1.00, generalization 1.00, locality 1.00, average 1.00. This reaches `core_claim` on the reduced 5-edit Qwen setting.
 - Completed GPU follow-up `0b4f1884-0b4` on 10 edits. No-edit baseline averaged 0.284 edit accuracy and 0.296 rephrase accuracy; MEMOIR scored reliability 1.00, generalization 1.00, locality 1.00, average 1.00.
+- Completed GPU run `ebb1ce53-242` on the full compact 24-edit stream. No-edit baseline averaged 0.355 edit accuracy and 0.335 rephrase accuracy; MEMOIR scored reliability 1.00, generalization 0.882, locality 1.00, average 0.961.
 
 ## Remaining
 
-- Run the full compact 24-edit stream.
-- Add a routing-threshold or TopHash ablation if the 24-edit run is stable and GPU budget remains.
+- The compact gym is packaged and validated at `core_claim_plus`.
+- Remaining extensions would add the paper's TopHash ablations, longer edit streams, or other datasets such as SelfCheckGPT and RippleEdits.
 
 ## Issues
 
-- The original LLaMA-3-8B 1,000-edit setting is too large for the first validation run. The completed smoke run used Qwen2.5-1.5B-Instruct and 5 edits.
+- The original LLaMA-3-8B 1,000-edit setting is larger than this compact gym. The packaged reproduction uses Qwen2.5-1.5B-Instruct and 24 ZsRE edits.
 
 ## Deviations from Paper
 
 - Model: the paper's main ZsRE result uses LLaMA-3-8B-Instruct; this reproduction uses the locally available Qwen2.5-1.5B-Instruct decoder model for the initial budgeted run.
-- Scale: the paper reports up to 1,000 ZsRE edits in Table 1; the first job uses 5 edits, 8 SGD iterations per edit, top-k 1024, and 1 augmentation prefix to smoke-test the actual algorithm.
+- Scale: the paper reports up to 1,000 ZsRE edits in Table 1; the packaged default uses 24 edits, 8 SGD iterations per edit, top-k 1024, and 1 augmentation prefix.
 - Locality metric: the paper reports exact locality accuracy against the irrelevant target. In this reduced Qwen run, the unedited model often does not know that target, so the gym scores locality as preservation of pre-edit locality token accuracy on the same prompt.
 - Algorithm: the residual memory, TopHash masking, SGD-only memory updates, and conditional activation procedure are preserved.
