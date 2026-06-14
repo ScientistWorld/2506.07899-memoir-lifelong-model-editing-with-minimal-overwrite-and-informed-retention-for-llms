@@ -41,4 +41,4 @@
 - MEMOIR scored reliability 1.00, generalization 0.882, locality 1.00, average 0.961.
 
 ## Stop Justification
-- Stopped at `core_claim_plus`: the actual MEMOIR algorithm runs end to end and supports the central reliability/generalization/locality claim on two additional reduced-scale settings, including the full compact 24-edit stream packaged with the gym. Remaining paper coverage would require adding separate ablation and multi-dataset experiments beyond the current compact environment.
+- Completed at milestone `core_claim_plus`.
