@@ -9,6 +9,22 @@
           "average": 0.9606481484240956
         }
       }
+    },
+    "conditional_activation_ablation": {
+      "results": {
+        "memoir_qwen": {
+          "reliability": 1.0,
+          "generalization": 0.8819444452722868,
+          "locality": 1.0,
+          "average": 0.9606481484240956
+        },
+        "memoir_qwen_no_ka": {
+          "reliability": 1.0,
+          "generalization": 0.6141203741232554,
+          "locality": 1.0,
+          "average": 0.8713734580410851
+        }
+      }
     }
   }
 }
