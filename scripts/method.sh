@@ -10,7 +10,7 @@ set -e
 
 cd /home/user
 
-N_EDITS="${N_EDITS:-5}"
+N_EDITS="${N_EDITS:-10}"
 N_ITER="${N_ITER:-12}"
 TOP_K="${TOP_K:-1024}"
 TAU="${TAU:-0.30}"

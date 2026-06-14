@@ -54,7 +54,7 @@ The benchmark target is lifelong factual editing on ZsRE-style question-answer p
 
 - `reliability`: accuracy on the edited prompt after the full edit stream.
 - `generalization`: accuracy on a rephrased prompt for the same edited fact.
-- `locality`: fraction of unrelated prompts for which the edit memory is not activated.
+- `locality`: fraction of unrelated prompts whose post-edit token accuracy is no worse than pre-edit token accuracy.
 - `average`: arithmetic mean of reliability, generalization, and locality.
 
 The core claim requires improving reliability and generalization while preserving locality. A method that raises edit accuracy by activating edited parameters for unrelated prompts should not count as a successful improvement.

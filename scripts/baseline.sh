@@ -17,7 +17,7 @@ set -e
 
 cd /home/user
 
-N_EDITS="${N_EDITS:-5}"
+N_EDITS="${N_EDITS:-10}"
 MODEL_PATH="${MODEL_PATH:-data/downloads/models/Qwen2.5-1.5B-Instruct}"
 
 python data/prepare_zsre.py --n-edits 24 --n-background 32

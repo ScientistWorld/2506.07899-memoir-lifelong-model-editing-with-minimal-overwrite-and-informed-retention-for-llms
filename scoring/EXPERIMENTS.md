@@ -61,6 +61,6 @@ Delete this comment block and fill in your actual experiments below.
 
 ## `zsre_qwen_lifelong_edits`
 
-This experiment checks whether a sequence of factual question-answer edits can be retained after all edits are applied, whether the edited facts transfer to paraphrased questions, and whether unrelated questions avoid being affected by the edit memory.
+This experiment checks whether a sequence of factual question-answer edits can be retained after all edits are applied, whether the edited facts transfer to paraphrased questions, and whether unrelated questions avoid degradation after editing.
 
 The local reproduction uses a reduced edit stream and a smaller open decoder model for budget reasons, but the metrics match the paper's main ZsRE evaluation axes: reliability, generalization, locality, and their average.

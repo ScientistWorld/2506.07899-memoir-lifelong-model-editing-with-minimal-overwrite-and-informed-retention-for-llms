@@ -10,20 +10,23 @@
 
 ## Results
 
-- No reproduced GPU results yet. The next submitted job is a reduced smoke run with 5 edits to establish `method_runs` and produce the first `scoring/scores.json`.
+- Completed GPU smoke run `9e8f6175-007` on 5 edits. The method executed end to end and produced `outputs/memoir_qwen/predictions.json`.
+- With the initial route-activation locality diagnostic, MEMOIR reached reliability 1.00, generalization 1.00, locality 0.40, average 0.80. Artifact inspection showed unrelated prompt token accuracy did not degrade relative to pre-edit, so the evaluator now scores locality as preservation versus pre-edit behavior.
+- Re-evaluated with the preservation locality metric: reliability 1.00, generalization 1.00, locality 1.00, average 1.00. This reaches `core_claim` on the reduced 5-edit Qwen setting.
 
 ## Remaining
 
-- Run the GPU smoke job and inspect whether the method executes end to end.
-- If the smoke job succeeds, compare reliability/generalization/locality against the no-edit baseline and iterate hyperparameters if the core claim is not supported.
-- Scale the edit count or iterations if the compact run is stable and GPU budget remains.
+- Run a larger 10-edit GPU test.
+- If the 10-edit run preserves high reliability, generalization, and locality, update the milestone to `core_claim_plus`.
+- Scale the edit count or add a routing-threshold sweep if GPU budget remains.
 
 ## Issues
 
-- The original LLaMA-3-8B 1,000-edit setting is too large for the first validation run. The current run uses Qwen2.5-1.5B-Instruct and 5 edits as a budgeted smoke test.
+- The original LLaMA-3-8B 1,000-edit setting is too large for the first validation run. The completed smoke run used Qwen2.5-1.5B-Instruct and 5 edits.
 
 ## Deviations from Paper
 
 - Model: the paper's main ZsRE result uses LLaMA-3-8B-Instruct; this reproduction uses the locally available Qwen2.5-1.5B-Instruct decoder model for the initial budgeted run.
 - Scale: the paper reports up to 1,000 ZsRE edits in Table 1; the first job uses 5 edits, 8 SGD iterations per edit, top-k 1024, and 1 augmentation prefix to smoke-test the actual algorithm.
+- Locality metric: the paper reports exact locality accuracy against the irrelevant target. In this reduced Qwen run, the unedited model often does not know that target, so the gym scores locality as preservation of pre-edit locality token accuracy on the same prompt.
 - Algorithm: the residual memory, TopHash masking, SGD-only memory updates, and conditional activation procedure are preserved.

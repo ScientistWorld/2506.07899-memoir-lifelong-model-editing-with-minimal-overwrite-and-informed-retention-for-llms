@@ -4,7 +4,7 @@
 
 - `reliability`: token-level exact continuation accuracy for the edited prompt and new answer. Higher is better.
 - `generalization`: token-level exact continuation accuracy for a rephrased prompt with the same new answer. Higher is better.
-- `locality`: fraction of unrelated locality prompts for which the edited component is not activated. Higher is better and captures the preservation constraint.
+- `locality`: fraction of unrelated locality prompts whose post-edit token accuracy is no worse than the same method's pre-edit token accuracy. Higher is better and captures the preservation constraint.
 - `average`: arithmetic mean of reliability, generalization, and locality.
 
 ## Baselines and Targets

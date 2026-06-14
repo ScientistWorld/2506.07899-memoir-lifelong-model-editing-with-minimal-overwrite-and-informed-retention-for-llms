@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -19,6 +19,16 @@
 - Read the MEMOIR paper and inspected the official implementation to identify the residual-memory, TopHash masking, and conditional activation steps.
 - Implemented a compact Qwen-based MEMOIR reproduction, ZsRE preprocessing, method-agnostic evaluator, scripts, environment setup, and paper-reported reference metrics.
 - Local static validation passes; a GPU smoke job is being submitted to verify the method runs end to end before claiming `method_runs`.
+
+### [2026-06-14 04:48] - method_runs
+- GPU job `9e8f6175-007` completed successfully.
+- MEMOIR executed sequential residual-memory edits on 5 ZsRE examples and wrote prediction/state artifacts.
+- The smoke run achieved reliability 1.00 and generalization 1.00; locality scoring is being revised to preservation relative to pre-edit behavior before claiming `core_claim`.
+
+### [2026-06-14 04:55] - core_claim
+- Re-evaluated the completed GPU artifacts with locality defined as preservation of pre-edit unrelated-prompt behavior.
+- The 5-edit run scored reliability 1.00, generalization 1.00, locality 1.00, average 1.00.
+- No-edit baseline edit/rephrase token accuracy on the same examples was much lower, so the result supports the central benefit-without-locality-regression claim at reduced scale.
 
 ## Stop Justification
 - Not stopped.

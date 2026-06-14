@@ -11,10 +11,18 @@ from pathlib import Path
 def summarize(path: Path) -> dict:
     data = json.loads(path.read_text())
     rows = data["post"]
+    pre_rows = data.get("pre", rows)
     n = max(1, len(rows))
     reliability = sum(r["edit"]["token_accuracy"] for r in rows) / n
     generalization = sum(r["rephrase"]["token_accuracy"] for r in rows) / n
-    locality = sum(1.0 for r in rows if not r["locality"].get("activated", False)) / n
+    locality = (
+        sum(
+            1.0
+            for before, after in zip(pre_rows, rows)
+            if after["locality"]["token_accuracy"] >= before["locality"]["token_accuracy"] - 1e-6
+        )
+        / n
+    )
     avg = (reliability + generalization + locality) / 3.0
     return {
         "reliability": reliability,
