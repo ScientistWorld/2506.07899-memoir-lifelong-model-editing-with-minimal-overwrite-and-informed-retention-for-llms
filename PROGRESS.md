@@ -13,12 +13,12 @@
 - Completed GPU smoke run `9e8f6175-007` on 5 edits. The method executed end to end and produced `outputs/memoir_qwen/predictions.json`.
 - With the initial route-activation locality diagnostic, MEMOIR reached reliability 1.00, generalization 1.00, locality 0.40, average 0.80. Artifact inspection showed unrelated prompt token accuracy did not degrade relative to pre-edit, so the evaluator now scores locality as preservation versus pre-edit behavior.
 - Re-evaluated with the preservation locality metric: reliability 1.00, generalization 1.00, locality 1.00, average 1.00. This reaches `core_claim` on the reduced 5-edit Qwen setting.
+- Completed GPU follow-up `0b4f1884-0b4` on 10 edits. No-edit baseline averaged 0.284 edit accuracy and 0.296 rephrase accuracy; MEMOIR scored reliability 1.00, generalization 1.00, locality 1.00, average 1.00.
 
 ## Remaining
 
-- Run a larger 10-edit GPU test.
-- If the 10-edit run preserves high reliability, generalization, and locality, update the milestone to `core_claim_plus`.
-- Scale the edit count or add a routing-threshold sweep if GPU budget remains.
+- Run the full compact 24-edit stream.
+- Add a routing-threshold or TopHash ablation if the 24-edit run is stable and GPU budget remains.
 
 ## Issues
 

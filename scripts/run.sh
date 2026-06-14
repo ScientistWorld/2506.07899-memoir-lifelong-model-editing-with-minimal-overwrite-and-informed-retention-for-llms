@@ -13,7 +13,7 @@ set -e
 
 cd /home/user
 
-export N_EDITS="${N_EDITS:-10}"
+export N_EDITS="${N_EDITS:-24}"
 export N_ITER="${N_ITER:-8}"
 export TOP_K="${TOP_K:-1024}"
 export TAU="${TAU:-0.30}"

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -29,6 +29,11 @@
 - Re-evaluated the completed GPU artifacts with locality defined as preservation of pre-edit unrelated-prompt behavior.
 - The 5-edit run scored reliability 1.00, generalization 1.00, locality 1.00, average 1.00.
 - No-edit baseline edit/rephrase token accuracy on the same examples was much lower, so the result supports the central benefit-without-locality-regression claim at reduced scale.
+
+### [2026-06-14 05:02] - core_claim_plus
+- GPU job `0b4f1884-0b4` completed successfully on 10 sequential ZsRE edits.
+- No-edit baseline averaged 0.284 edit token accuracy and 0.296 rephrase token accuracy.
+- MEMOIR scored reliability 1.00, generalization 1.00, locality 1.00, average 1.00 on the 10-edit setting.
 
 ## Stop Justification
 - Not stopped.
