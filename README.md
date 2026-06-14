@@ -118,7 +118,7 @@ Run the editing method over the edit stream in order. After all edits have been 
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `core_claim`.
