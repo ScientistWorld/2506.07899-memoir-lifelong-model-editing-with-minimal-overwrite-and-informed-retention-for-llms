@@ -92,3 +92,8 @@ sequence-processing component. ...
 
 Delete this comment block and fill in your actual direction below.
 -->
+# Direction
+
+The research direction is scalable lifelong model editing for decoder-only language models. Valid improvements should stay within the problem family of sequentially injecting factual edits while preserving unrelated behavior and supporting paraphrase generalization.
+
+Approach changes may improve memory allocation, retrieval, routing, or optimization of edit parameters. Switching to retrieval-augmented prompting, full supervised fine-tuning of all model weights, or a separate question-answering model is outside this gym's intended direction because it bypasses the paper's constrained editing problem.

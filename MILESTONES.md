@@ -15,7 +15,10 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-14 04:30] - none
+- Read the MEMOIR paper and inspected the official implementation to identify the residual-memory, TopHash masking, and conditional activation steps.
+- Implemented a compact Qwen-based MEMOIR reproduction, ZsRE preprocessing, method-agnostic evaluator, scripts, environment setup, and paper-reported reference metrics.
+- Local static validation passes; a GPU smoke job is being submitted to verify the method runs end to end before claiming `method_runs`.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped.

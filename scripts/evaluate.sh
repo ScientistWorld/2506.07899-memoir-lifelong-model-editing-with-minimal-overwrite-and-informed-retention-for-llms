@@ -26,5 +26,7 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+python eval/evaluate_outputs.py \
+  --memoir outputs/memoir_qwen/predictions.json \
+  --baseline outputs/no_edit_qwen/predictions.json \
+  --scores scoring/scores.json

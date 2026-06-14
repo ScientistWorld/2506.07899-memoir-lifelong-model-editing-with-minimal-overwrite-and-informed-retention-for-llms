@@ -17,4 +17,14 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+N_EDITS="${N_EDITS:-5}"
+MODEL_PATH="${MODEL_PATH:-data/downloads/models/Qwen2.5-1.5B-Instruct}"
+
+python data/prepare_zsre.py --n-edits 24 --n-background 32
+python -m baseline.no_edit_qwen \
+  --data data/processed/zsre_core.jsonl \
+  --output-dir outputs/no_edit_qwen \
+  --model-path "$MODEL_PATH" \
+  --n-edits "$N_EDITS"
+
+bash scripts/evaluate.sh

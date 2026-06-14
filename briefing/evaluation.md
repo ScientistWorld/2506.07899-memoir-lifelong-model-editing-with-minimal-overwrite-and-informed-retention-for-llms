@@ -1,15 +1,18 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+- `reliability`: token-level exact continuation accuracy for the edited prompt and new answer. Higher is better.
+- `generalization`: token-level exact continuation accuracy for a rephrased prompt with the same new answer. Higher is better.
+- `locality`: fraction of unrelated locality prompts for which the edited component is not activated. Higher is better and captures the preservation constraint.
+- `average`: arithmetic mean of reliability, generalization, and locality.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The paper's main ZsRE Table 1 target for LLaMA-3-8B-Instruct at 1,000 edits is reliability 0.94, generalization 0.85, locality 1.00, and average 0.93. Reported comparison points at the same setting include WISE at 0.66/0.64/1.00/0.77, GRACE at 1.00/0.37/1.00/0.79, and FT at 0.13/0.12/0.01/0.09.
+
+This reproduction uses the same evaluation axes on a reduced edit stream and a smaller local open model so that the environment can run within the available budget.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Run the editing method over the edit stream in order. After all edits have been applied, evaluate each edited example on its original prompt, rephrased prompt, and unrelated locality prompt. `scripts/evaluate.sh` reads method-produced prediction artifacts from `outputs/` and writes `scoring/scores.json`; it must not call or import the editing implementation.

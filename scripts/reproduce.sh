@@ -18,7 +18,12 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+export N_EDITS="${N_EDITS:-5}"
+export N_ITER="${N_ITER:-12}"
+export TOP_K="${TOP_K:-1024}"
+export TAU="${TAU:-0.30}"
+export AUGMENTATION_COUNT="${AUGMENTATION_COUNT:-2}"
+
+bash scripts/baseline.sh
+bash scripts/method.sh
+bash scripts/evaluate.sh

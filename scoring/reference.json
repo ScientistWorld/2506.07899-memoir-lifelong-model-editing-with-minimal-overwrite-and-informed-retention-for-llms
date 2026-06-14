@@ -1,0 +1,57 @@
+{
+  "experiments": {
+    "zsre_qwen_lifelong_edits": {
+      "description": "ZsRE lifelong question-answer editing. Reference values are MEMOIR's LLaMA-3-8B-Instruct Table 1 results at T=1000; this gym runs the same algorithm at reduced scale on a local Qwen decoder model.",
+      "weight": 1.0,
+      "primary_metric": "average",
+      "metrics": {
+        "reliability": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "generalization": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "locality": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "average": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        }
+      },
+      "results": {
+        "ft_llama3_table1": {
+          "type": "baseline",
+          "reliability": 0.13,
+          "generalization": 0.12,
+          "locality": 0.01,
+          "average": 0.09
+        },
+        "grace_llama3_table1": {
+          "type": "baseline",
+          "reliability": 1.0,
+          "generalization": 0.37,
+          "locality": 1.0,
+          "average": 0.79
+        },
+        "wise_llama3_table1": {
+          "type": "baseline",
+          "reliability": 0.66,
+          "generalization": 0.64,
+          "locality": 1.0,
+          "average": 0.77
+        },
+        "memoir_qwen": {
+          "type": "proposed",
+          "reliability": 0.94,
+          "generalization": 0.85,
+          "locality": 1.0,
+          "average": 0.93
+        }
+      }
+    }
+  }
+}

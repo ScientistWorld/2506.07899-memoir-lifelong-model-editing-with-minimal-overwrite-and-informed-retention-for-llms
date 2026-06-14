@@ -2,36 +2,28 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analysis is complete for the main ZsRE lifelong editing claim.
+- `data/prepare_zsre.py` converts the verified KnowEdit ZsRE JSON file into a compact sequential edit stream.
+- `method/memoir_qwen.py` implements MEMOIR's zero-initialized residual memory, TopHash sparse masks, sequential SGD edits, and mask-overlap conditional activation.
+- `eval/evaluate_outputs.py` scores prediction artifacts without importing method code.
+- `python validate.py --reference-only` passes after staging the deliverables.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No reproduced GPU results yet. The next submitted job is a reduced smoke run with 5 edits to establish `method_runs` and produce the first `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the GPU smoke job and inspect whether the method executes end to end.
+- If the smoke job succeeds, compare reliability/generalization/locality against the no-edit baseline and iterate hyperparameters if the core claim is not supported.
+- Scale the edit count or iterations if the compact run is stable and GPU budget remains.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The original LLaMA-3-8B 1,000-edit setting is too large for the first validation run. The current run uses Qwen2.5-1.5B-Instruct and 5 edits as a budgeted smoke test.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Model: the paper's main ZsRE result uses LLaMA-3-8B-Instruct; this reproduction uses the locally available Qwen2.5-1.5B-Instruct decoder model for the initial budgeted run.
+- Scale: the paper reports up to 1,000 ZsRE edits in Table 1; the first job uses 5 edits, 8 SGD iterations per edit, top-k 1024, and 1 augmentation prefix to smoke-test the actual algorithm.
+- Algorithm: the residual memory, TopHash masking, SGD-only memory updates, and conditional activation procedure are preserved.

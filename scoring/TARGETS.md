@@ -48,3 +48,13 @@ Delete this comment block and fill in your actual targets below.
 <!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
 
 <!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+# Targets
+
+The benchmark target is lifelong factual editing on ZsRE-style question-answer prompts.
+
+- `reliability`: accuracy on the edited prompt after the full edit stream.
+- `generalization`: accuracy on a rephrased prompt for the same edited fact.
+- `locality`: fraction of unrelated prompts for which the edit memory is not activated.
+- `average`: arithmetic mean of reliability, generalization, and locality.
+
+The core claim requires improving reliability and generalization while preserving locality. A method that raises edit accuracy by activating edited parameters for unrelated prompts should not count as a successful improvement.

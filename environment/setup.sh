@@ -16,4 +16,13 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system \
+  --index-url https://download.pytorch.org/whl/cu121 \
+  torch
+
+uv pip install --system \
+  transformers==4.52.4 \
+  accelerate==1.7.0 \
+  safetensors==0.5.3 \
+  huggingface_hub==0.33.0 \
+  tokenizers==0.21.1

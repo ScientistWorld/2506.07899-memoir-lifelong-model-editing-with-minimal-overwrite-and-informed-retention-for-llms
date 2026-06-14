@@ -76,3 +76,10 @@ Example checklist (for the sentiment analysis example above):
 ONLY WRITE ABOUT WHAT TO RESTRICT. NEVER WRITE ABOUT WHAT REMAINS OPEN.
 
 -->
+# Constraints
+
+Scientists should keep the ZsRE processed split, output artifact format, and evaluation metrics fixed. The evaluator reads `outputs/*/predictions.json` and does not rerun the method.
+
+For fair comparison against this reproduction, use the same local model family path (`data/downloads/models/Qwen2.5-1.5B-Instruct`), number of edit examples, and locality prompts unless explicitly documenting a scale-up experiment. Improvements should come from the editing procedure, not from changing to a much larger model or leaking target answers into evaluation.
+
+Do not modify `eval/` to import from `method/`; evaluation must remain method-agnostic.
