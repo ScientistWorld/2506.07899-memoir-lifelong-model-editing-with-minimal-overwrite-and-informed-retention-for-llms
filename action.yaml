@@ -31,5 +31,5 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-milestone: core_claim
-notes: "10-edit GPU follow-up: rerun no-edit baseline and MEMOIR with updated locality-preservation evaluator to test an additional setting beyond the 5-edit core claim."
+milestone: core_claim_plus
+notes: "24-edit GPU run over the full compact ZsRE stream to test MEMOIR beyond the 10-edit core-claim-plus setting."
