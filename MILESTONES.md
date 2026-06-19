@@ -35,4 +35,4 @@
 - Kept milestone at `secondary_claims`; the reduced-scale gym supports the main lifelong editing result and a secondary ablation effect, while not claiming full reproduction of every paper table.
 
 ## Stop Justification
-- Final verification is complete. The workspace is packaged and validated as a reduced-scale research gym at `secondary_claims`.
+- Completed at milestone `secondary_claims`.
