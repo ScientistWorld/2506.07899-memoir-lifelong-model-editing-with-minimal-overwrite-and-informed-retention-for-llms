@@ -1,5 +1,5 @@
-action: done
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: secondary_claims
-notes: "Packaged downloads: pinned public ZsRE and Qwen2.5 artifact fetches with no shared-path dependencies; validation passed."
+notes: "Run fresh 96-edit ZsRE/Qwen MEMOIR reproduction with no-edit baseline, conditional-activation ablation, expanded scoring metrics, and validate.py --compare."
