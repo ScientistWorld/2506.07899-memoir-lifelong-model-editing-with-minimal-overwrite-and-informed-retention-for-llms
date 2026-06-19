@@ -53,4 +53,4 @@ do
   download_file "${QWEN_BASE_URL}/${file}" "${QWEN_DIR}/${file}"
 done
 
-python data/prepare_zsre.py --n-edits "${N_EDITS:-24}" --n-background 32
+python data/prepare_zsre.py --n-edits "${N_EDITS:-64}" --n-background 32

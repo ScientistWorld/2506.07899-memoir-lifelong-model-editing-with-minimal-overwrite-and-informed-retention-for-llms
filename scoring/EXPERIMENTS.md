@@ -8,4 +8,4 @@ The local reproduction uses a reduced edit stream and a smaller open decoder mod
 
 ## `conditional_activation_ablation`
 
-This experiment checks whether the evaluation balance depends on selectively applying edited behavior only when a prompt matches previously edited knowledge. It compares the main edited system against an ablated setting that keeps the edit stream and model fixed but removes that selective inference condition.
+This experiment checks whether edit effects are applied appropriately to related prompts while being withheld from unrelated prompts. It compares the main edited system against an ablated setting on the same model and edit stream, so the result isolates whether the system can preserve the balance between factual updates, paraphrase transfer, and unrelated-prompt behavior.

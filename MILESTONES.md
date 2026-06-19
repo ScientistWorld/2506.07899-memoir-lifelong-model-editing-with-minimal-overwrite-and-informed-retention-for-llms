@@ -27,3 +27,11 @@
 - Expanded `scores.json` generation to include all declared scoring metrics, including balanced success, early reliability, target losses, and locality loss deltas.
 - Updated `scripts/run.sh` to run a fresh 96-edit baseline, MEMOIR, and conditional-activation ablation job instead of only rescoring existing ignored artifacts.
 - Current milestone remains `secondary_claims` until the longer job finishes and its results are inspected.
+
+### [2026-06-19 23:58] - secondary_claims
+- Final verification passed: scoring files validate, evaluation code is independent from `method/`, train/test evaluators are wired to distinct slices, and download URLs were verified.
+- Kept milestone at `secondary_claims`; the reduced-scale gym supports the main lifelong editing result and a secondary ablation effect, while not claiming full reproduction of every paper table.
+
+## Stop Justification
+
+- Workspace is ready for gym use at `secondary_claims`. Remaining limitations are reduced edit-stream scale, smaller open model, and incomplete reproduction of the paper's larger-table results.

@@ -20,7 +20,7 @@ A successful method must improve reliability and generalization without sacrific
 
 ## `conditional_activation_ablation`
 
-This target measures whether inference-time routing is needed to preserve the balance among the same three metrics. The ablated setting should expose drops in paraphrase transfer or locality when the system cannot selectively match edited knowledge or deactivate memory on unrelated prompts.
+This target measures whether prompt-level edit applicability decisions are needed to preserve the balance among the same metrics. The ablated setting should expose drops in paraphrase transfer or locality when edit effects are applied without checking relevance to prior edits.
 
 - `reliability`: token accuracy on edited prompts.
 - `generalization`: token accuracy on rephrased prompts.
