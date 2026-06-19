@@ -32,5 +32,9 @@
 - Final verification passed: scoring files validate, evaluation code is independent from `method/`, train/test evaluators are wired to distinct slices, and download URLs were verified.
 - Kept milestone at `secondary_claims`; the reduced-scale gym supports the main lifelong editing result and a secondary ablation effect, while not claiming full reproduction of every paper table.
 
+### [2026-06-19 23:59] - secondary_claims
+- Prepared a fresh 96-edit single-GPU validation run using the existing MEMOIR, no-edit diagnostic, and no-conditional-activation ablation scripts.
+- Current milestone remains `secondary_claims` until the job finishes and the regenerated scores are inspected.
+
 ## Stop Justification
-- Completed at milestone `secondary_claims`.
+- Not stopped. A fresh validation job is being submitted.

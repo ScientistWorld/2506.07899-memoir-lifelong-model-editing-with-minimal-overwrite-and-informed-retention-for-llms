@@ -4,7 +4,7 @@
 
 - Current claimed milestone: `secondary_claims`.
 - The compact reproduction supports the core MEMOIR claim on more than one reduced edit-count setting. The conditional-activation ablation is implemented and scored; it reproduces a secondary degradation in paraphrase generalization and average score when selective activation is removed, although locality does not drop under the reduced preservation metric.
-- Continuing with a 96-edit single-GPU validation job to strengthen the compact lifelong-editing evidence and regenerate expanded scoring metrics from fresh artifacts.
+- Submitting a 96-edit single-GPU validation job to strengthen the compact lifelong-editing evidence and regenerate expanded scoring metrics from fresh artifacts.
 
 ## What Works
 
@@ -33,7 +33,8 @@
 ## Remaining
 
 - The compact gym is packaged and validated at `secondary_claims`.
-- A 96-edit reproduction job is queued next. Stronger secondary evidence after that would require a less saturated locality metric, a harder irrelevant-prompt setup, TopHash ablations, longer edit streams, or other datasets such as SelfCheckGPT and RippleEdits.
+- Inspect the submitted 96-edit reproduction job when it completes and compare the regenerated scores against the existing 64-edit audit.
+- Stronger secondary evidence after that would require a less saturated locality metric, a harder irrelevant-prompt setup, TopHash ablations, longer edit streams, or other datasets such as SelfCheckGPT and RippleEdits.
 
 ## Issues
 

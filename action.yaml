@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 1
+test: false
 milestone: secondary_claims
-notes: "Final verification passed: secondary_claims gym is structurally valid and ready for reduced-scale MEMOIR benchmarking."
+notes: "Run fresh 96-edit ZsRE/Qwen validation: no-edit diagnostic, MEMOIR, no-conditional-activation ablation, evaluation, and validate.py --compare."
