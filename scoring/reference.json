@@ -7,19 +7,48 @@
       "metrics": {
         "reliability": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean token accuracy on edited prompts after the full edit stream."
         },
         "generalization": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean token accuracy on rephrased prompts for the edited facts."
         },
         "locality": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Fraction of unrelated prompts whose post-edit token accuracy is no worse than pre-edit accuracy."
+        },
+        "balanced_success": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Fraction of rows that simultaneously solve the edit, solve the paraphrase, and preserve unrelated behavior."
+        },
+        "early_reliability": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Mean edit-prompt token accuracy on the earliest quarter of the scored edit stream, probing forgetting."
+        },
+        "edit_loss": {
+          "higher_is_better": false,
+          "coefficient": -0.15,
+          "description": "Mean target-token loss on edited prompts, catching low-confidence target matches."
+        },
+        "rephrase_loss": {
+          "higher_is_better": false,
+          "coefficient": -0.15,
+          "description": "Mean target-token loss on rephrased prompts, catching brittle paraphrase transfer."
+        },
+        "locality_loss_delta": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean increase in unrelated-prompt target loss after editing, penalizing subtle locality degradation."
         },
         "average": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 0.5,
+          "description": "Arithmetic mean of reliability, generalization, and locality for continuity with the paper's headline summary."
         }
       },
       "results": {
@@ -60,19 +89,48 @@
       "metrics": {
         "reliability": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean token accuracy on edited prompts after the full edit stream."
         },
         "generalization": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Mean token accuracy on rephrased prompts for the edited facts."
         },
         "locality": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Fraction of unrelated prompts whose post-edit token accuracy is no worse than pre-edit accuracy."
+        },
+        "balanced_success": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Fraction of rows that simultaneously solve the edit, solve the paraphrase, and preserve unrelated behavior."
+        },
+        "early_reliability": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Mean edit-prompt token accuracy on the earliest quarter of the scored edit stream, probing forgetting."
+        },
+        "edit_loss": {
+          "higher_is_better": false,
+          "coefficient": -0.15,
+          "description": "Mean target-token loss on edited prompts, catching low-confidence target matches."
+        },
+        "rephrase_loss": {
+          "higher_is_better": false,
+          "coefficient": -0.15,
+          "description": "Mean target-token loss on rephrased prompts, catching brittle paraphrase transfer."
+        },
+        "locality_loss_delta": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean increase in unrelated-prompt target loss after editing, penalizing subtle locality degradation."
         },
         "average": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 0.5,
+          "description": "Arithmetic mean of reliability, generalization, and locality for continuity with the paper's headline summary."
         }
       },
       "results": {

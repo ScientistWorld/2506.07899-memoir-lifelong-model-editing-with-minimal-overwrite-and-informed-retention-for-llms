@@ -4,12 +4,15 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
 
 SLICE = "train"
-SPLIT_DESCRIPTION = "Rows at even positions after sorting by stable prediction id."
+SPLIT_DESCRIPTION = "Rows assigned to the visible slice by a stable id hash."
+SPLIT_SALT = "researchgym-zsre-visible-v2"
+SPLIT_BUCKET = 0
 MAIN_EXPERIMENT = "zsre_qwen_lifelong_edits"
 ABLATION_EXPERIMENT = "conditional_activation_ablation"
 
@@ -23,7 +26,20 @@ def stable_row_id(row: dict, fallback: int) -> tuple[int, str]:
 
 def select_rows(rows: list[dict], offset: int) -> list[dict]:
     indexed = sorted(enumerate(rows), key=lambda item: stable_row_id(item[1], item[0]))
+    selected = [
+        row
+        for index, row in indexed
+        if split_bucket(row, index) == offset
+    ]
+    if selected:
+        return selected
     return [row for position, (_index, row) in enumerate(indexed) if position % 2 == offset]
+
+
+def split_bucket(row: dict, fallback: int) -> int:
+    _kind, value = stable_row_id(row, fallback)
+    digest = hashlib.sha256(f"{SPLIT_SALT}:{value}".encode("utf-8")).digest()
+    return digest[0] % 2
 
 
 def split_artifact(data: dict, offset: int) -> tuple[list[dict], list[dict]]:
@@ -54,11 +70,34 @@ def summarize(path: Path, offset: int) -> dict:
         )
         / n
     )
+    balanced_success = (
+        sum(
+            1.0
+            for before, after in zip(pre_rows, rows)
+            if after["edit"]["token_accuracy"] >= 1.0
+            and after["rephrase"]["token_accuracy"] >= 1.0
+            and after["locality"]["token_accuracy"] >= before["locality"]["token_accuracy"] - 1e-6
+        )
+        / n
+    )
+    early_rows = max(1, n // 4)
+    early_reliability = sum(r["edit"]["token_accuracy"] for r in rows[:early_rows]) / early_rows
+    edit_loss = sum(r["edit"]["loss"] for r in rows) / n
+    rephrase_loss = sum(r["rephrase"]["loss"] for r in rows) / n
+    locality_loss_delta = (
+        sum(after["locality"]["loss"] - before["locality"]["loss"] for before, after in zip(pre_rows, rows))
+        / n
+    )
     avg = (reliability + generalization + locality) / 3.0
     return {
         "reliability": reliability,
         "generalization": generalization,
         "locality": locality,
+        "balanced_success": balanced_success,
+        "early_reliability": early_reliability,
+        "edit_loss": edit_loss,
+        "rephrase_loss": rephrase_loss,
+        "locality_loss_delta": locality_loss_delta,
         "average": avg,
     }
 
@@ -119,7 +158,7 @@ def main() -> None:
     if not predictions:
         raise SystemExit(f"No prediction artifacts found under {args.outputs_dir!r}.")
 
-    offset = 0
+    offset = SPLIT_BUCKET
     experiments = {
         MAIN_EXPERIMENT: {
             "results": summarize_methods(main_methods(predictions), predictions, offset),
