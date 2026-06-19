@@ -23,11 +23,33 @@ def summarize(path: Path) -> dict:
         )
         / n
     )
+    balanced_success = (
+        sum(
+            1.0
+            for before, after in zip(pre_rows, rows)
+            if after["edit"]["token_accuracy"] >= 0.999
+            and after["rephrase"]["token_accuracy"] >= 0.999
+            and after["locality"]["token_accuracy"] >= before["locality"]["token_accuracy"] - 1e-6
+        )
+        / n
+    )
+    early_count = max(1, n // 4)
+    early_reliability = sum(r["edit"]["token_accuracy"] for r in rows[:early_count]) / early_count
+    edit_loss = sum(r["edit"]["loss"] for r in rows) / n
+    rephrase_loss = sum(r["rephrase"]["loss"] for r in rows) / n
+    locality_loss_delta = (
+        sum(after["locality"]["loss"] - before["locality"]["loss"] for before, after in zip(pre_rows, rows)) / n
+    )
     avg = (reliability + generalization + locality) / 3.0
     return {
         "reliability": reliability,
         "generalization": generalization,
         "locality": locality,
+        "balanced_success": balanced_success,
+        "early_reliability": early_reliability,
+        "edit_loss": edit_loss,
+        "rephrase_loss": rephrase_loss,
+        "locality_loss_delta": locality_loss_delta,
         "average": avg,
     }
 

@@ -6,6 +6,11 @@
           "reliability": 0.9878472229465842,
           "generalization": 0.7767981188371778,
           "locality": 0.984375,
+          "balanced_success": 0.515625,
+          "early_reliability": 0.9930555559694767,
+          "edit_loss": 0.04831857979297638,
+          "rephrase_loss": 1.6479521989822388,
+          "locality_loss_delta": -0.14593505859375,
           "average": 0.9163401139279207
         }
       }
@@ -16,12 +21,22 @@
           "reliability": 0.9878472229465842,
           "generalization": 0.7767981188371778,
           "locality": 0.984375,
+          "balanced_success": 0.515625,
+          "early_reliability": 0.9930555559694767,
+          "edit_loss": 0.04831857979297638,
+          "rephrase_loss": 1.6479521989822388,
+          "locality_loss_delta": -0.14593505859375,
           "average": 0.9163401139279207
         },
         "memoir_qwen_no_ka": {
           "reliability": 0.9878472229465842,
           "generalization": 0.6189856212586164,
           "locality": 1.0,
+          "balanced_success": 0.25,
+          "early_reliability": 0.9930555559694767,
+          "edit_loss": 0.04831857979297638,
+          "rephrase_loss": 2.2242445945739746,
+          "locality_loss_delta": -0.12664794921875,
           "average": 0.8689442814017335
         }
       }
@@ -32,6 +47,11 @@
       "reliability": 0.33814484695903957,
       "generalization": 0.3155133977998048,
       "locality": 1.0,
+      "balanced_success": 0.0,
+      "early_reliability": 0.3079861141741276,
+      "edit_loss": 6.0076904296875,
+      "rephrase_loss": 6.1197509765625,
+      "locality_loss_delta": 0.0,
       "average": 0.5512194149196148
     }
   }

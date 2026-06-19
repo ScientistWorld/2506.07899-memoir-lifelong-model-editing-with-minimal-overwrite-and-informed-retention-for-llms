@@ -18,11 +18,11 @@ set -e
 
 cd /home/user
 
-export N_EDITS="${N_EDITS:-24}"
-export N_ITER="${N_ITER:-12}"
+export N_EDITS="${N_EDITS:-64}"
+export N_ITER="${N_ITER:-8}"
 export TOP_K="${TOP_K:-1024}"
 export TAU="${TAU:-0.30}"
-export AUGMENTATION_COUNT="${AUGMENTATION_COUNT:-2}"
+export AUGMENTATION_COUNT="${AUGMENTATION_COUNT:-1}"
 
 rm -rf outputs/no_edit_qwen outputs/memoir_qwen outputs/memoir_qwen_no_ka
 

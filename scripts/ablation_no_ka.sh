@@ -6,11 +6,11 @@ set -e
 
 cd /home/user
 
-N_EDITS="${N_EDITS:-24}"
-N_ITER="${N_ITER:-12}"
+N_EDITS="${N_EDITS:-64}"
+N_ITER="${N_ITER:-8}"
 TOP_K="${TOP_K:-1024}"
 TAU="${TAU:-0.30}"
-AUGMENTATION_COUNT="${AUGMENTATION_COUNT:-2}"
+AUGMENTATION_COUNT="${AUGMENTATION_COUNT:-1}"
 LAYER_INDEX="${LAYER_INDEX:-20}"
 MODEL_PATH="${MODEL_PATH:-data/downloads/models/Qwen2.5-1.5B-Instruct}"
 

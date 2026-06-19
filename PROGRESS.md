@@ -4,6 +4,7 @@
 
 - Current claimed milestone: `secondary_claims`.
 - The compact reproduction supports the core MEMOIR claim on more than one reduced edit-count setting. The conditional-activation ablation is implemented and scored; it reproduces a secondary degradation in paraphrase generalization and average score when selective activation is removed, although locality does not drop under the reduced preservation metric.
+- Continuing with a 96-edit single-GPU validation job to strengthen the compact lifelong-editing evidence and regenerate expanded scoring metrics from fresh artifacts.
 
 ## What Works
 
@@ -27,11 +28,12 @@
 - Completed audited GPU validation job `eaef6c7a-8dc` on 64 sequential edits. No-edit diagnostic scored reliability 0.338, generalization 0.316, locality 1.000, average 0.551. MEMOIR scored reliability 0.988, generalization 0.777, locality 0.984, average 0.916.
 - In the same 64-edit run, the no-conditional-activation ablation scored reliability 0.988, generalization 0.619, locality 1.000, average 0.869. This supports the paper's secondary claim that conditional activation matters for retaining the edited behavior balance, but the compact locality-preservation metric still does not reproduce the paper's locality drop.
 - The final validation output reported `reference.json` OK, `scores.json` OK, import separation OK, eval reads method outputs OK, eval/test independence OK, and no committed `shared/` references.
+- Updated `eval/evaluate_outputs.py` so `scores.json` now includes every declared gym metric: balanced success, early reliability, edit loss, rephrase loss, and locality loss delta in addition to reliability, generalization, locality, and average.
 
 ## Remaining
 
 - The compact gym is packaged and validated at `secondary_claims`.
-- Stronger secondary evidence would require a less saturated locality metric, a harder irrelevant-prompt setup, TopHash ablations, longer edit streams, or other datasets such as SelfCheckGPT and RippleEdits.
+- A 96-edit reproduction job is queued next. Stronger secondary evidence after that would require a less saturated locality metric, a harder irrelevant-prompt setup, TopHash ablations, longer edit streams, or other datasets such as SelfCheckGPT and RippleEdits.
 
 ## Issues
 

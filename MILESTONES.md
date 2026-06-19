@@ -23,5 +23,7 @@
 - The conditional-activation ablation scored reliability 0.988, generalization 0.619, locality preservation 1.000, average 0.869. This reproduces a secondary conditional-activation effect on transfer/average score, while locality collapse remains unreproduced under the reduced preservation metric.
 - `python validate.py --compare` passed all scoring and structure checks.
 
-## Stop Justification
-- Completed at milestone `secondary_claims`.
+### [2026-06-19 23:31] - secondary_claims
+- Expanded `scores.json` generation to include all declared scoring metrics, including balanced success, early reliability, target losses, and locality loss deltas.
+- Updated `scripts/run.sh` to run a fresh 96-edit baseline, MEMOIR, and conditional-activation ablation job instead of only rescoring existing ignored artifacts.
+- Current milestone remains `secondary_claims` until the longer job finishes and its results are inspected.
