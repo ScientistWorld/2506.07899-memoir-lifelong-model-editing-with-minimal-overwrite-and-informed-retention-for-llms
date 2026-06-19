@@ -10,10 +10,10 @@ Improvements should stay within model editing methods that alter or augment the 
 
 ## In Bounds
 
-- Alternative sparse memory allocation or masking strategies.
+- Alternative lightweight post-hoc editing mechanisms.
 - Improved edit optimization objectives or schedules.
-- Better edit retrieval, routing, or deactivation rules.
-- Additional lightweight edit parameters that preserve the base model as the primary decoder.
+- Better decisions about when an edit should or should not affect a prompt.
+- Additional constrained edit parameters that preserve the base model as the primary decoder.
 
 ## Out of Bounds
 

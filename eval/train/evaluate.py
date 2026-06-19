@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Visible train-slice scorer for method-produced MEMOIR prediction artifacts."""
+"""Visible train-slice scorer for method-produced prediction artifacts."""
 
 from __future__ import annotations
 

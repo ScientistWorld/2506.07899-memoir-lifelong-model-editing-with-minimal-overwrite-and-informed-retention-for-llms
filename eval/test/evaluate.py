@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Held-out test-slice scorer for method-produced MEMOIR prediction artifacts."""
+"""Held-out test-slice scorer for method-produced prediction artifacts."""
 
 from __future__ import annotations
 

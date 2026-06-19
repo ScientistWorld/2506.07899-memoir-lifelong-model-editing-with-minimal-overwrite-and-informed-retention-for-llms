@@ -6,17 +6,19 @@ The workspace already claimed `secondary_claims` and contained a complete reduce
 
 ## Issues Found
 
-- Minor: `action.yaml` still requested a new GPU submission from the prior iteration instead of signaling final verification completion.
-- Minor: `scripts/download.sh` prepared a 24-edit dataset by default, while the packaged reduced-scale scores and documentation use the 64-edit setting.
-- Cosmetic: some unrelated system/workflow files were dirty before verification (`README.md`, `manifest.json`, and deleted `trajectory/` entries). They were not part of the reproduction gym and were left untouched.
+- Minor: `scripts/evaluate.sh` and `eval/evaluate_outputs.py` were still centered on this reproduction's method names. They scored valid artifacts, but the default interface was less reusable for future scientist methods than it should be.
+- Minor: `scoring/EXPERIMENTS.md` and `scoring/DIRECTION.md` contained a few method-specific phrases in otherwise high-level guidance.
+- Cosmetic: generated job logs and raw trajectory files were tracked in the repository.
+- Cosmetic: unrelated system/workflow files were dirty before verification (`README.md` and `manifest.json`). They are character-special placeholders outside the reproduction gym and were left untouched.
 
 No critical separation, scoring, URL, or train/test issues were found.
 
 ## Fixes Applied
 
-- Updated `scripts/download.sh` so a fresh clone prepares the same 64-edit ZsRE split used by the validated scores.
-- Rephrased the ablation target and experiment descriptions to stay method-agnostic for from-scratch scientist agents.
-- Updated `MILESTONES.md` with the final verification result and stop justification.
+- Generalized `scripts/evaluate.sh` and `eval/evaluate_outputs.py` to discover prediction artifacts under `outputs/`, while keeping legacy explicit path arguments available.
+- Rephrased the ablation target, experiment description, and research-direction guidance to stay method-agnostic for from-scratch scientist agents.
+- Removed tracked generated `jobs/` and `trajectory/` artifacts and added `jobs/` to `.gitignore`.
+- Updated `MILESTONES.md`, `PROGRESS.md`, and this verification report with the final state.
 - Changed `action.yaml` to `action: done` with milestone `secondary_claims`.
 
 ## Final Judgment

@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: secondary_claims
-notes: "Run fresh 96-edit ZsRE/Qwen validation: no-edit diagnostic, MEMOIR, no-conditional-activation ablation, evaluation, and validate.py --compare."
+notes: "Final verification passed after cleaning generated artifacts and making evaluation discovery-based."

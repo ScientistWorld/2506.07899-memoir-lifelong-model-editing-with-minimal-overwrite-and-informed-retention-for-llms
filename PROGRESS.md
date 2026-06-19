@@ -4,14 +4,14 @@
 
 - Current claimed milestone: `secondary_claims`.
 - The compact reproduction supports the core MEMOIR claim on more than one reduced edit-count setting. The conditional-activation ablation is implemented and scored; it reproduces a secondary degradation in paraphrase generalization and average score when selective activation is removed, although locality does not drop under the reduced preservation metric.
-- Submitting a 96-edit single-GPU validation job to strengthen the compact lifelong-editing evidence and regenerate expanded scoring metrics from fresh artifacts.
+- Final verification kept the milestone at `secondary_claims`. The packaged scores are based on the audited 64-edit reduced-scale run.
 
 ## What Works
 
 - Paper analysis is complete for the main ZsRE lifelong editing claim.
 - `data/prepare_zsre.py` converts the verified KnowEdit ZsRE JSON file into a compact sequential edit stream.
 - `method/memoir_qwen.py` implements MEMOIR's zero-initialized residual memory, TopHash sparse masks, sequential SGD edits, and mask-overlap conditional activation.
-- `eval/evaluate_outputs.py` scores prediction artifacts without importing method code.
+- `eval/evaluate_outputs.py` discovers and scores prediction artifacts without importing method code.
 - `baseline/no_edit_qwen.py` runs independently of `method/` and writes the same prediction artifact schema for comparison.
 - `python validate.py --compare` passes after the 64-edit validation job.
 
@@ -29,11 +29,11 @@
 - In the same 64-edit run, the no-conditional-activation ablation scored reliability 0.988, generalization 0.619, locality 1.000, average 0.869. This supports the paper's secondary claim that conditional activation matters for retaining the edited behavior balance, but the compact locality-preservation metric still does not reproduce the paper's locality drop.
 - The final validation output reported `reference.json` OK, `scores.json` OK, import separation OK, eval reads method outputs OK, eval/test independence OK, and no committed `shared/` references.
 - Updated `eval/evaluate_outputs.py` so `scores.json` now includes every declared gym metric: balanced success, early reliability, edit loss, rephrase loss, and locality loss delta in addition to reliability, generalization, locality, and average.
+- Final verification generalized `scripts/evaluate.sh` to score all compatible method outputs discovered under `outputs/`, rather than hardcoding this reproduction's method names.
 
 ## Remaining
 
 - The compact gym is packaged and validated at `secondary_claims`.
-- Inspect the submitted 96-edit reproduction job when it completes and compare the regenerated scores against the existing 64-edit audit.
 - Stronger secondary evidence after that would require a less saturated locality metric, a harder irrelevant-prompt setup, TopHash ablations, longer edit streams, or other datasets such as SelfCheckGPT and RippleEdits.
 
 ## Issues

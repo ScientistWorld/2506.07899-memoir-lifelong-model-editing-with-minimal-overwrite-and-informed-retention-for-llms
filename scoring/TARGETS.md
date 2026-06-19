@@ -20,7 +20,7 @@ A successful method must improve reliability and generalization without sacrific
 
 ## `conditional_activation_ablation`
 
-This target measures whether prompt-level edit applicability decisions are needed to preserve the balance among the same metrics. The ablated setting should expose drops in paraphrase transfer or locality when edit effects are applied without checking relevance to prior edits.
+This target measures whether the complete edited system is needed to preserve the balance among the same metrics. The ablated setting should expose drops in paraphrase transfer or locality if the full system's safeguards against over-broad edit effects are important.
 
 - `reliability`: token accuracy on edited prompts.
 - `generalization`: token accuracy on rephrased prompts.

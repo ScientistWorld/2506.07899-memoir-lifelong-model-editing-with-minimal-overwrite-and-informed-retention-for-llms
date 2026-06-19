@@ -83,7 +83,7 @@
       }
     },
     "conditional_activation_ablation": {
-      "description": "Ablation of inference-time conditional knowledge activation from Table 5 on ZsRE. The ablation directly uses each prompt's mask without matching or deactivating memory for unrelated prompts.",
+      "description": "Ablation of the paper's edit-applicability control component from Table 5 on ZsRE.",
       "weight": 0.2,
       "primary_metric": "average",
       "metrics": {

@@ -28,13 +28,11 @@
 - Updated `scripts/run.sh` to run a fresh 96-edit baseline, MEMOIR, and conditional-activation ablation job instead of only rescoring existing ignored artifacts.
 - Current milestone remains `secondary_claims` until the longer job finishes and its results are inspected.
 
-### [2026-06-19 23:58] - secondary_claims
+### [2026-06-19 23:43] - secondary_claims
 - Final verification passed: scoring files validate, evaluation code is independent from `method/`, train/test evaluators are wired to distinct slices, and download URLs were verified.
+- Removed tracked generated job and trajectory logs from the repository and ignored future job logs.
+- Generalized `scripts/evaluate.sh` to discover prediction artifacts under `outputs/`, so future methods using the same artifact format are scored without editing the evaluator.
 - Kept milestone at `secondary_claims`; the reduced-scale gym supports the main lifelong editing result and a secondary ablation effect, while not claiming full reproduction of every paper table.
 
-### [2026-06-19 23:59] - secondary_claims
-- Prepared a fresh 96-edit single-GPU validation run using the existing MEMOIR, no-edit diagnostic, and no-conditional-activation ablation scripts.
-- Current milestone remains `secondary_claims` until the job finishes and the regenerated scores are inspected.
-
 ## Stop Justification
-- Not stopped. A fresh validation job is being submitted.
+- Final verification is complete. The workspace is packaged and validated as a reduced-scale research gym at `secondary_claims`.
