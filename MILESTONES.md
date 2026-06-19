@@ -33,5 +33,4 @@
 - Kept milestone at `secondary_claims`; the reduced-scale gym supports the main lifelong editing result and a secondary ablation effect, while not claiming full reproduction of every paper table.
 
 ## Stop Justification
-
-- Workspace is ready for gym use at `secondary_claims`. Remaining limitations are reduced edit-stream scale, smaller open model, and incomplete reproduction of the paper's larger-table results.
+- Completed at milestone `secondary_claims`.
