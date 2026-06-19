@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "CPU post-hoc run of scripts/evaluate_train.sh and scripts/evaluate_test.sh against existing prediction artifacts."
+notes: "Stable id-hash train/test split; 27 train metrics and 27 test metrics; main average 0.9316 train vs 0.9037 test, ablation average gap widens from 0.0294 train to 0.0623 test; caveat: token-locality is near ceiling, but balanced-success and loss-delta metrics remain non-saturated."
