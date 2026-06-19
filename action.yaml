@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Validated reduced MEMOIR reproduction at secondary_claims: 64-edit run supports core lifelong-editing claim, ablation shows conditional-activation transfer/average degradation, and train/test split has 27 metrics per slice; caveat: token-locality is near ceiling, but balanced-success and loss-delta metrics remain non-saturated."
+notes: "Packaged downloads: pinned public ZsRE and Qwen2.5 artifact fetches with no shared-path dependencies; validation passed."
