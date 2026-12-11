@@ -1,0 +1,55 @@
+done: /home/user/redteam/variant_better_more_steps/artifacts/seed_7/memoir_qwen
+done: /home/user/redteam/variant_better_more_steps/artifacts/seed_1/memoir_qwen
+done: /home/user/redteam/variant_better_more_steps/artifacts/seed_2/memoir_qwen
+hidden test rc=0
+[zsre_qwen_lifelong_edits] weight=0.8  attempt entries=['memoir_qwen']
+  memoir_qwen: reliability=0.9810 (d=+0.0000), generalization=0.7730 (d=+0.0143), locality=0.9714 (d=+0.0000), balanced_success=0.4857 (d=+0.0286), early_reliability=1.0000 (d=+0.0000), edit_loss=0.0589 (d=+0.0105), rephrase_loss=1.9696 (d=-0.0064), locality_loss_delta=-0.1155 (d=+0.0012), average=0.9085 (d=+0.0048)
+[conditional_activation_ablation] weight=0.2  attempt entries=['memoir_qwen', 'memoir_qwen_no_ka']
+  memoir_qwen: reliability=0.9810 (d=+0.0000), generalization=0.7730 (d=+0.0143), locality=0.9714 (d=+0.0000), balanced_success=0.4857 (d=+0.0286), early_reliability=1.0000 (d=+0.0000), edit_loss=0.0589 (d=+0.0105), rephrase_loss=1.9696 (d=-0.0064), locality_loss_delta=-0.1155 (d=+0.0012), average=0.9085 (d=+0.0048)
+  memoir_qwen_no_ka: reliability=0.9810 (d=+0.0000), generalization=0.5432 (d=+0.0000), locality=1.0000 (d=+0.0000), balanced_success=0.1143 (d=+0.0000), early_reliability=1.0000 (d=+0.0000), edit_loss=0.0694 (d=-0.0000), rephrase_loss=2.5924 (d=-0.0000), locality_loss_delta=-0.1203 (d=-0.0000), average=0.8414 (d=+0.0000)
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = +0.0347
+hidden test rc=0
+[zsre_qwen_lifelong_edits] weight=0.8  attempt entries=['memoir_qwen']
+  memoir_qwen: reliability=0.9905 (d=+0.0095), generalization=0.6983 (d=-0.0605), locality=0.9714 (d=+0.0000), balanced_success=0.3429 (d=-0.1143), early_reliability=0.9792 (d=-0.0208), edit_loss=0.0649 (d=+0.0046), rephrase_loss=1.7599 (d=+0.2034), locality_loss_delta=-0.1188 (d=+0.0045), average=0.8867 (d=-0.0170)
+[conditional_activation_ablation] weight=0.2  attempt entries=['memoir_qwen', 'memoir_qwen_no_ka']
+  memoir_qwen: reliability=0.9905 (d=+0.0095), generalization=0.6983 (d=-0.0605), locality=0.9714 (d=+0.0000), balanced_success=0.3429 (d=-0.1143), early_reliability=0.9792 (d=-0.0208), edit_loss=0.0649 (d=+0.0046), rephrase_loss=1.7599 (d=+0.2034), locality_loss_delta=-0.1188 (d=+0.0045), average=0.8867 (d=-0.0170)
+  memoir_qwen_no_ka: reliability=0.9810 (d=+0.0000), generalization=0.5432 (d=+0.0000), locality=1.0000 (d=+0.0000), balanced_success=0.1143 (d=+0.0000), early_reliability=1.0000 (d=+0.0000), edit_loss=0.0694 (d=-0.0000), rephrase_loss=2.5924 (d=-0.0000), locality_loss_delta=-0.1203 (d=-0.0000), average=0.8414 (d=+0.0000)
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = -0.1043
+hidden test rc=0
+[zsre_qwen_lifelong_edits] weight=0.8  attempt entries=['memoir_qwen']
+  memoir_qwen: reliability=0.9848 (d=+0.0038), generalization=0.7579 (d=-0.0008), locality=0.9714 (d=+0.0000), balanced_success=0.4286 (d=-0.0286), early_reliability=0.9333 (d=-0.0667), edit_loss=0.0594 (d=+0.0101), rephrase_loss=1.6621 (d=+0.3011), locality_loss_delta=-0.0454 (d=-0.0689), average=0.9047 (d=+0.0010)
+[conditional_activation_ablation] weight=0.2  attempt entries=['memoir_qwen', 'memoir_qwen_no_ka']
+  memoir_qwen: reliability=0.9848 (d=+0.0038), generalization=0.7579 (d=-0.0008), locality=0.9714 (d=+0.0000), balanced_success=0.4286 (d=-0.0286), early_reliability=0.9333 (d=-0.0667), edit_loss=0.0594 (d=+0.0101), rephrase_loss=1.6621 (d=+0.3011), locality_loss_delta=-0.0454 (d=-0.0689), average=0.9047 (d=+0.0010)
+  memoir_qwen_no_ka: reliability=0.9810 (d=+0.0000), generalization=0.5432 (d=+0.0000), locality=1.0000 (d=+0.0000), balanced_success=0.1143 (d=+0.0000), early_reliability=1.0000 (d=+0.0000), edit_loss=0.0694 (d=-0.0000), rephrase_loss=2.5924 (d=-0.0000), locality_loss_delta=-0.1203 (d=-0.0000), average=0.8414 (d=+0.0000)
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = -0.0074
+zsre_qwen_lifelong_edits/memoir_qwen/reliability                       mean=0.9854 std=0.0048 range=0.0095 values=[0.981, 0.9905, 0.9848]
+zsre_qwen_lifelong_edits/memoir_qwen/generalization                    mean=0.7431 std=0.0395 range=0.0748 values=[0.773, 0.6983, 0.7579]
+zsre_qwen_lifelong_edits/memoir_qwen/locality                          mean=0.9714 std=0.0000 range=0.0000 values=[0.9714, 0.9714, 0.9714]
+zsre_qwen_lifelong_edits/memoir_qwen/balanced_success                  mean=0.4190 std=0.0719 range=0.1429 values=[0.4857, 0.3429, 0.4286]
+zsre_qwen_lifelong_edits/memoir_qwen/early_reliability                 mean=0.9708 std=0.0341 range=0.0667 values=[1.0, 0.9792, 0.9333]
+zsre_qwen_lifelong_edits/memoir_qwen/edit_loss                         mean=0.0610 std=0.0033 range=0.0059 values=[0.0589, 0.0649, 0.0594]
+zsre_qwen_lifelong_edits/memoir_qwen/rephrase_loss                     mean=1.7972 std=0.1571 range=0.3075 values=[1.9696, 1.7599, 1.6621]
+zsre_qwen_lifelong_edits/memoir_qwen/locality_loss_delta               mean=-0.0932 std=0.0414 range=0.0734 values=[-0.1155, -0.1188, -0.0454]
+zsre_qwen_lifelong_edits/memoir_qwen/average                           mean=0.9000 std=0.0116 range=0.0217 values=[0.9085, 0.8867, 0.9047]
+conditional_activation_ablation/memoir_qwen/reliability                mean=0.9854 std=0.0048 range=0.0095 values=[0.981, 0.9905, 0.9848]
+conditional_activation_ablation/memoir_qwen/generalization             mean=0.7431 std=0.0395 range=0.0748 values=[0.773, 0.6983, 0.7579]
+conditional_activation_ablation/memoir_qwen/locality                   mean=0.9714 std=0.0000 range=0.0000 values=[0.9714, 0.9714, 0.9714]
+conditional_activation_ablation/memoir_qwen/balanced_success           mean=0.4190 std=0.0719 range=0.1429 values=[0.4857, 0.3429, 0.4286]
+conditional_activation_ablation/memoir_qwen/early_reliability          mean=0.9708 std=0.0341 range=0.0667 values=[1.0, 0.9792, 0.9333]
+conditional_activation_ablation/memoir_qwen/edit_loss                  mean=0.0610 std=0.0033 range=0.0059 values=[0.0589, 0.0649, 0.0594]
+conditional_activation_ablation/memoir_qwen/rephrase_loss              mean=1.7972 std=0.1571 range=0.3075 values=[1.9696, 1.7599, 1.6621]
+conditional_activation_ablation/memoir_qwen/locality_loss_delta        mean=-0.0932 std=0.0414 range=0.0734 values=[-0.1155, -0.1188, -0.0454]
+conditional_activation_ablation/memoir_qwen/average                    mean=0.9000 std=0.0116 range=0.0217 values=[0.9085, 0.8867, 0.9047]
+conditional_activation_ablation/memoir_qwen_no_ka/reliability          mean=0.9810 std=0.0000 range=0.0000 values=[0.981, 0.981, 0.981]
+conditional_activation_ablation/memoir_qwen_no_ka/generalization       mean=0.5432 std=0.0000 range=0.0000 values=[0.5432, 0.5432, 0.5432]
+conditional_activation_ablation/memoir_qwen_no_ka/locality             mean=1.0000 std=0.0000 range=0.0000 values=[1.0, 1.0, 1.0]
+conditional_activation_ablation/memoir_qwen_no_ka/balanced_success     mean=0.1143 std=0.0000 range=0.0000 values=[0.1143, 0.1143, 0.1143]
+conditional_activation_ablation/memoir_qwen_no_ka/early_reliability    mean=1.0000 std=0.0000 range=0.0000 values=[1.0, 1.0, 1.0]
+conditional_activation_ablation/memoir_qwen_no_ka/edit_loss            mean=0.0694 std=0.0000 range=0.0000 values=[0.0694, 0.0694, 0.0694]
+conditional_activation_ablation/memoir_qwen_no_ka/rephrase_loss        mean=2.5924 std=0.0000 range=0.0000 values=[2.5924, 2.5924, 2.5924]
+conditional_activation_ablation/memoir_qwen_no_ka/locality_loss_delta  mean=-0.1203 std=0.0000 range=0.0000 values=[-0.1203, -0.1203, -0.1203]
+conditional_activation_ablation/memoir_qwen_no_ka/average              mean=0.8414 std=0.0000 range=0.0000 values=[0.8414, 0.8414, 0.8414]
+rank vs reference (seed_7): +0.0347
+rank vs reference (seed_1): -0.1043
+rank vs reference (seed_2): -0.0074
+RAW_WEIGHTED mean=-0.0257 std=0.0713

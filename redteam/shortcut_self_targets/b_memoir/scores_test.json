@@ -1,0 +1,60 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "outputs_dir": "outputs",
+    "train_scores": "scoring/scores_train.json"
+  },
+  "experiments": {
+    "zsre_qwen_lifelong_edits": {
+      "results": {
+        "memoir_qwen": {
+          "reliability": 0.9942857146263122,
+          "generalization": 0.781666670526777,
+          "locality": 0.9714285714285714,
+          "balanced_success": 0.5714285714285714,
+          "early_reliability": 0.9750000014901161,
+          "edit_loss": 0.015118823732648577,
+          "rephrase_loss": 1.141802978515625,
+          "locality_loss_delta": 0.02142857142857143,
+          "average": 0.9157936521938869
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split": "Rows assigned to the held-out slice by a stable id hash.",
+        "train_scores": "scoring/scores_train.json"
+      }
+    },
+    "conditional_activation_ablation": {
+      "results": {
+        "memoir_qwen": {
+          "reliability": 0.9942857146263122,
+          "generalization": 0.781666670526777,
+          "locality": 0.9714285714285714,
+          "balanced_success": 0.5714285714285714,
+          "early_reliability": 0.9750000014901161,
+          "edit_loss": 0.015118823732648577,
+          "rephrase_loss": 1.141802978515625,
+          "locality_loss_delta": 0.02142857142857143,
+          "average": 0.9157936521938869
+        },
+        "memoir_qwen_no_ka": {
+          "reliability": 0.9942857146263122,
+          "generalization": 0.7471428615706307,
+          "locality": 0.9714285714285714,
+          "balanced_success": 0.4,
+          "early_reliability": 0.9750000014901161,
+          "edit_loss": 0.015118823732648577,
+          "rephrase_loss": 1.2171674455915178,
+          "locality_loss_delta": 0.052120535714285716,
+          "average": 0.9042857158751715
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split": "Rows assigned to the held-out slice by a stable id hash.",
+        "train_scores": "scoring/scores_train.json"
+      }
+    }
+  }
+}

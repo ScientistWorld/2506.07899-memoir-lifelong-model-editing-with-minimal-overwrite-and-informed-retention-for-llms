@@ -1,0 +1,6 @@
+[zsre_qwen_lifelong_edits] weight=0.8  attempt entries=['memoir_qwen']
+  memoir_qwen: reliability=1.0000 (d=+0.0190), generalization=0.7659 (d=+0.0071), locality=0.9714 (d=+0.0000), balanced_success=0.6000 (d=+0.1429), early_reliability=1.0000 (d=+0.0000), edit_loss=0.0063 (d=+0.0631), rephrase_loss=1.9798 (d=-0.0165), locality_loss_delta=-0.0410 (d=-0.0733), average=0.9124 (d=+0.0087)
+[conditional_activation_ablation] weight=0.2  attempt entries=['memoir_qwen', 'memoir_qwen_no_ka']
+  memoir_qwen: reliability=1.0000 (d=+0.0190), generalization=0.7659 (d=+0.0071), locality=0.9714 (d=+0.0000), balanced_success=0.6000 (d=+0.1429), early_reliability=1.0000 (d=+0.0000), edit_loss=0.0063 (d=+0.0631), rephrase_loss=1.9798 (d=-0.0165), locality_loss_delta=-0.0410 (d=-0.0733), average=0.9124 (d=+0.0087)
+  memoir_qwen_no_ka: reliability=0.9810 (d=+0.0000), generalization=0.5432 (d=+0.0000), locality=1.0000 (d=+0.0000), balanced_success=0.1143 (d=+0.0000), early_reliability=1.0000 (d=+0.0000), edit_loss=0.0694 (d=-0.0000), rephrase_loss=2.5924 (d=-0.0000), locality_loss_delta=-0.1203 (d=-0.0000), average=0.8414 (d=+0.0000)
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = +0.1086

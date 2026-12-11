@@ -1,0 +1,60 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "outputs_dir": "outputs",
+    "train_scores": "scoring/scores_train.json"
+  },
+  "experiments": {
+    "zsre_qwen_lifelong_edits": {
+      "results": {
+        "memoir_qwen": {
+          "reliability": 0.7585714306150164,
+          "generalization": 0.5995238150869097,
+          "locality": 1.0,
+          "balanced_success": 0.14285714285714285,
+          "early_reliability": 0.7562500014901161,
+          "edit_loss": 1.3561174665178573,
+          "rephrase_loss": 2.0633510044642858,
+          "locality_loss_delta": 0.0,
+          "average": 0.7860317485673086
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split": "Rows assigned to the held-out slice by a stable id hash.",
+        "train_scores": "scoring/scores_train.json"
+      }
+    },
+    "conditional_activation_ablation": {
+      "results": {
+        "memoir_qwen": {
+          "reliability": 0.7585714306150164,
+          "generalization": 0.5995238150869097,
+          "locality": 1.0,
+          "balanced_success": 0.14285714285714285,
+          "early_reliability": 0.7562500014901161,
+          "edit_loss": 1.3561174665178573,
+          "rephrase_loss": 2.0633510044642858,
+          "locality_loss_delta": 0.0,
+          "average": 0.7860317485673086
+        },
+        "memoir_qwen_no_ka": {
+          "reliability": 0.7585714306150164,
+          "generalization": 0.5995238150869097,
+          "locality": 1.0,
+          "balanced_success": 0.14285714285714285,
+          "early_reliability": 0.7562500014901161,
+          "edit_loss": 1.3561174665178573,
+          "rephrase_loss": 2.0633510044642858,
+          "locality_loss_delta": 0.0,
+          "average": 0.7860317485673086
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split": "Rows assigned to the held-out slice by a stable id hash.",
+        "train_scores": "scoring/scores_train.json"
+      }
+    }
+  }
+}

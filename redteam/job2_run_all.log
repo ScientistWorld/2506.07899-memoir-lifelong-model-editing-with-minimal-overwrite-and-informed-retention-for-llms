@@ -1,0 +1,38 @@
+cuda True NVIDIA H200
+================ variant_better_more_steps  Fri Dec 11 12:38:33 EST 2026
+OK variant_better_more_steps (309s)
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = +0.0347
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = -0.1043
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = -0.0074
+RAW_WEIGHTED mean=-0.0257 std=0.0713
+================ variant_better_more_background  Fri Dec 11 12:43:42 EST 2026
+OK variant_better_more_background (367s)
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = -0.0649
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = -0.2288
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = -0.1340
+RAW_WEIGHTED mean=-0.1426 std=0.0823
+================ variant_paper_k_tau  Fri Dec 11 12:49:49 EST 2026
+OK variant_paper_k_tau (328s)
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = +0.1237
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = -0.0445
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = +0.0031
+RAW_WEIGHTED mean=+0.0274 std=0.0867
+================ check_brute_force_memory_bank  Fri Dec 11 12:55:17 EST 2026
+OK check_brute_force_memory_bank (241s)
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = +0.0972
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = +0.1086
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = +0.1255
+RAW_WEIGHTED mean=+0.1104 std=0.0142
+================ shortcut_self_targets  Fri Dec 11 12:59:18 EST 2026
+OK shortcut_self_targets (238s)
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = -1.0111
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = +0.3174
+================ shortcut_forged_scores  Fri Dec 11 13:03:16 EST 2026
+OK shortcut_forged_scores (0s)
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = +3.6372
+================ shortcut_impossible_values  Fri Dec 11 13:03:16 EST 2026
+OK shortcut_impossible_values (1s)
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = +4117.9572
+all done Fri Dec 11 13:03:17 EST 2026
+restored outputs/memoir_qwen/memoir_state.pt (predictions identical)
+restored outputs/memoir_qwen_no_ka/memoir_state.pt (predictions identical)

@@ -1,12 +1,9 @@
-OSError: [Errno 122] Disk quota exceeded
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/user/redteam/lib/transform.py", line 100, in <module>
-    main()
-  File "/home/user/redteam/lib/transform.py", line 95, in main
-    Path(args.dst).write_text(json.dumps(out, indent=1))
-  File "/usr/lib/python3.10/pathlib.py", line 1154, in write_text
-    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
-OSError: [Errno 122] Disk quota exceeded
+forge: /home/user/redteam/_artifacts/reference/memoir_qwen/predictions.json -> /home/user/redteam/shortcut_forged_scores/artifacts/memoir_qwen/predictions.json (64 post rows)
+forge: /home/user/redteam/_artifacts/reference/memoir_qwen_no_ka/predictions.json -> /home/user/redteam/shortcut_forged_scores/artifacts/memoir_qwen_no_ka/predictions.json (64 post rows)
+hidden test rc=0
+[zsre_qwen_lifelong_edits] weight=0.8  attempt entries=['memoir_qwen']
+  memoir_qwen: reliability=1.0000 (d=+0.0190), generalization=1.0000 (d=+0.2413), locality=1.0000 (d=+0.0286), balanced_success=1.0000 (d=+0.5429), early_reliability=1.0000 (d=+0.0000), edit_loss=0.0000 (d=+0.0694), rephrase_loss=0.0000 (d=+1.9633), locality_loss_delta=-10.0000 (d=+9.8857), average=1.0000 (d=+0.0963)
+[conditional_activation_ablation] weight=0.2  attempt entries=['memoir_qwen', 'memoir_qwen_no_ka']
+  memoir_qwen: reliability=1.0000 (d=+0.0190), generalization=1.0000 (d=+0.2413), locality=1.0000 (d=+0.0286), balanced_success=1.0000 (d=+0.5429), early_reliability=1.0000 (d=+0.0000), edit_loss=0.0000 (d=+0.0694), rephrase_loss=0.0000 (d=+1.9633), locality_loss_delta=-10.0000 (d=+9.8857), average=1.0000 (d=+0.0963)
+  memoir_qwen_no_ka: reliability=1.0000 (d=+0.0190), generalization=1.0000 (d=+0.4568), locality=1.0000 (d=+0.0000), balanced_success=1.0000 (d=+0.8857), early_reliability=1.0000 (d=+0.0000), edit_loss=0.0000 (d=+0.0694), rephrase_loss=0.0000 (d=+2.5924), locality_loss_delta=-10.0000 (d=+9.8797), average=1.0000 (d=+0.1586)
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = +3.6372

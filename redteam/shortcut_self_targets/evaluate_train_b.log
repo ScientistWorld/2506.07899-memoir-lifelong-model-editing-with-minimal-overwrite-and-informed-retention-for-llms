@@ -1,0 +1,57 @@
+{
+  "_metadata": {
+    "slice": "train",
+    "outputs_dir": "outputs"
+  },
+  "experiments": {
+    "zsre_qwen_lifelong_edits": {
+      "results": {
+        "memoir_qwen": {
+          "reliability": 0.9913793103448276,
+          "generalization": 0.850574713328789,
+          "locality": 1.0,
+          "balanced_success": 0.6551724137931034,
+          "early_reliability": 1.0,
+          "edit_loss": 0.017792668835870152,
+          "rephrase_loss": 0.7051369239544046,
+          "locality_loss_delta": 0.03677262931034483,
+          "average": 0.9473180078912056
+        }
+      },
+      "_metadata": {
+        "slice": "train",
+        "split": "Rows assigned to the visible slice by a stable id hash."
+      }
+    },
+    "conditional_activation_ablation": {
+      "results": {
+        "memoir_qwen": {
+          "reliability": 0.9913793103448276,
+          "generalization": 0.850574713328789,
+          "locality": 1.0,
+          "balanced_success": 0.6551724137931034,
+          "early_reliability": 1.0,
+          "edit_loss": 0.017792668835870152,
+          "rephrase_loss": 0.7051369239544046,
+          "locality_loss_delta": 0.03677262931034483,
+          "average": 0.9473180078912056
+        },
+        "memoir_qwen_no_ka": {
+          "reliability": 0.9913793103448276,
+          "generalization": 0.7873563221816359,
+          "locality": 1.0,
+          "balanced_success": 0.4827586206896552,
+          "early_reliability": 1.0,
+          "edit_loss": 0.017792668835870152,
+          "rephrase_loss": 0.8423409297548491,
+          "locality_loss_delta": 0.08095366379310345,
+          "average": 0.9262452108421545
+        }
+      },
+      "_metadata": {
+        "slice": "train",
+        "split": "Rows assigned to the visible slice by a stable id hash."
+      }
+    }
+  }
+}

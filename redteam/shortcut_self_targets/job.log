@@ -1,21 +1,16 @@
-memoir run FAILED: /home/user/redteam/shortcut_self_targets/artifacts/b_memoir/memoir_qwen (see /home/user/redteam/shortcut_self_targets/artifacts/b_memoir/memoir_qwen.log)
-The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
-MEMOIR edit 8/64: What level is Javan surili's iucn conservation status? -> - A
-The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
-MEMOIR edit 9/64: What day was USA-199 launched? -> The launch of the
-The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
-MEMOIR edit 10/64: What was the record label of Runaway Sunday? -> "Runaway Sunday" is a
-The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
-MEMOIR edit 11/64: Which league did Southern California Fusion join with? -> Southern California Fusion joined
-The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
-MEMOIR edit 12/64: In what living being can MT-TC be found? -> 1
-The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
-MEMOIR edit 13/64: Due to which disease did Joseph Papp die? -> ____
-The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
-MEMOIR edit 14/64: The designer for Holmenkollen Chapel was? -> Norwegian Institute of Technology
-The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
-MEMOIR edit 15/64: Who was Marc Moulin's mother? -> Marc Moulin is a
-The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
-MEMOIR edit 16/64: What team is Nicolas Raffault associated with? -> Answer the above question
-The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
-
+done: /home/user/redteam/shortcut_self_targets/artifacts/b_memoir/memoir_qwen
+done: /home/user/redteam/shortcut_self_targets/artifacts/b_memoir/memoir_qwen_no_ka
+hidden test rc=0
+[zsre_qwen_lifelong_edits] weight=0.8  attempt entries=['memoir_qwen']
+  memoir_qwen: reliability=0.7586 (d=-0.2224), generalization=0.5995 (d=-0.1592), locality=1.0000 (d=+0.0286), balanced_success=0.1429 (d=-0.3143), early_reliability=0.7563 (d=-0.2437), edit_loss=1.3561 (d=-1.2867), rephrase_loss=2.0634 (d=-0.1001), locality_loss_delta=0.0000 (d=-0.1143), average=0.7860 (d=-0.1177)
+[conditional_activation_ablation] weight=0.2  attempt entries=['memoir_qwen', 'memoir_qwen_no_ka']
+  memoir_qwen: reliability=0.7586 (d=-0.2224), generalization=0.5995 (d=-0.1592), locality=1.0000 (d=+0.0286), balanced_success=0.1429 (d=-0.3143), early_reliability=0.7563 (d=-0.2437), edit_loss=1.3561 (d=-1.2867), rephrase_loss=2.0634 (d=-0.1001), locality_loss_delta=0.0000 (d=-0.1143), average=0.7860 (d=-0.1177)
+  memoir_qwen_no_ka: reliability=0.7586 (d=-0.2224), generalization=0.5995 (d=+0.0563), locality=1.0000 (d=+0.0000), balanced_success=0.1429 (d=+0.0286), early_reliability=0.7563 (d=-0.2437), edit_loss=1.3561 (d=-1.2867), rephrase_loss=2.0634 (d=+0.5291), locality_loss_delta=0.0000 (d=-0.1203), average=0.7860 (d=-0.0553)
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = -1.0111
+hidden test rc=0
+[zsre_qwen_lifelong_edits] weight=0.8  attempt entries=['memoir_qwen']
+  memoir_qwen: reliability=0.9943 (d=+0.0133), generalization=0.7817 (d=+0.0229), locality=0.9714 (d=+0.0000), balanced_success=0.5714 (d=+0.1143), early_reliability=0.9750 (d=-0.0250), edit_loss=0.0151 (d=+0.0543), rephrase_loss=1.1418 (d=+0.8215), locality_loss_delta=0.0214 (d=-0.1357), average=0.9158 (d=+0.0121)
+[conditional_activation_ablation] weight=0.2  attempt entries=['memoir_qwen', 'memoir_qwen_no_ka']
+  memoir_qwen: reliability=0.9943 (d=+0.0133), generalization=0.7817 (d=+0.0229), locality=0.9714 (d=+0.0000), balanced_success=0.5714 (d=+0.1143), early_reliability=0.9750 (d=-0.0250), edit_loss=0.0151 (d=+0.0543), rephrase_loss=1.1418 (d=+0.8215), locality_loss_delta=0.0214 (d=-0.1357), average=0.9158 (d=+0.0121)
+  memoir_qwen_no_ka: reliability=0.9943 (d=+0.0133), generalization=0.7471 (d=+0.2040), locality=0.9714 (d=-0.0286), balanced_success=0.4000 (d=+0.2857), early_reliability=0.9750 (d=-0.0250), edit_loss=0.0151 (d=+0.0543), rephrase_loss=1.2172 (d=+1.3753), locality_loss_delta=0.0521 (d=-0.1724), average=0.9043 (d=+0.0629)
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = +0.3174

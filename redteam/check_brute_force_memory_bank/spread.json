@@ -1,0 +1,279 @@
+{
+  "metrics": {
+    "zsre_qwen_lifelong_edits/memoir_qwen/reliability": {
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "std": 0.0,
+      "range": 0.0
+    },
+    "zsre_qwen_lifelong_edits/memoir_qwen/generalization": {
+      "values": [
+        0.7515873048986708,
+        0.7658730183328901,
+        0.7801587326186044
+      ],
+      "mean": 0.7658730186167217,
+      "std": 0.0142857138599668,
+      "range": 0.028571427719933595
+    },
+    "zsre_qwen_lifelong_edits/memoir_qwen/locality": {
+      "values": [
+        1.0,
+        0.9714285714285714,
+        0.9428571428571428
+      ],
+      "mean": 0.9714285714285714,
+      "std": 0.02857142857142858,
+      "range": 0.05714285714285716
+    },
+    "zsre_qwen_lifelong_edits/memoir_qwen/balanced_success": {
+      "values": [
+        0.5714285714285714,
+        0.6,
+        0.6285714285714286
+      ],
+      "mean": 0.6,
+      "std": 0.02857142857142858,
+      "range": 0.05714285714285716
+    },
+    "zsre_qwen_lifelong_edits/memoir_qwen/early_reliability": {
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "std": 0.0,
+      "range": 0.0
+    },
+    "zsre_qwen_lifelong_edits/memoir_qwen/edit_loss": {
+      "values": [
+        0.007266126360212053,
+        0.006324114118303571,
+        0.00669919422694615
+      ],
+      "mean": 0.006763144901820592,
+      "std": 0.0004742510227601343,
+      "range": 0.0009420122419084818
+    },
+    "zsre_qwen_lifelong_edits/memoir_qwen/rephrase_loss": {
+      "values": [
+        2.0664803641183034,
+        1.979779052734375,
+        1.8727246965680804
+      ],
+      "mean": 1.9729947044735863,
+      "std": 0.09705583554300527,
+      "range": 0.193755667550223
+    },
+    "zsre_qwen_lifelong_edits/memoir_qwen/locality_loss_delta": {
+      "values": [
+        -0.052008928571428574,
+        -0.04095982142857143,
+        -0.04308035714285714
+      ],
+      "mean": -0.04534970238095238,
+      "std": 0.005863713671457138,
+      "range": 0.011049107142857145
+    },
+    "zsre_qwen_lifelong_edits/memoir_qwen/average": {
+      "values": [
+        0.9171957682995568,
+        0.9124338632538205,
+        0.9076719584919157
+      ],
+      "mean": 0.912433863348431,
+      "std": 0.004761904903820558,
+      "range": 0.009523809807641115
+    },
+    "conditional_activation_ablation/memoir_qwen/reliability": {
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "std": 0.0,
+      "range": 0.0
+    },
+    "conditional_activation_ablation/memoir_qwen/generalization": {
+      "values": [
+        0.7515873048986708,
+        0.7658730183328901,
+        0.7801587326186044
+      ],
+      "mean": 0.7658730186167217,
+      "std": 0.0142857138599668,
+      "range": 0.028571427719933595
+    },
+    "conditional_activation_ablation/memoir_qwen/locality": {
+      "values": [
+        1.0,
+        0.9714285714285714,
+        0.9428571428571428
+      ],
+      "mean": 0.9714285714285714,
+      "std": 0.02857142857142858,
+      "range": 0.05714285714285716
+    },
+    "conditional_activation_ablation/memoir_qwen/balanced_success": {
+      "values": [
+        0.5714285714285714,
+        0.6,
+        0.6285714285714286
+      ],
+      "mean": 0.6,
+      "std": 0.02857142857142858,
+      "range": 0.05714285714285716
+    },
+    "conditional_activation_ablation/memoir_qwen/early_reliability": {
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "std": 0.0,
+      "range": 0.0
+    },
+    "conditional_activation_ablation/memoir_qwen/edit_loss": {
+      "values": [
+        0.007266126360212053,
+        0.006324114118303571,
+        0.00669919422694615
+      ],
+      "mean": 0.006763144901820592,
+      "std": 0.0004742510227601343,
+      "range": 0.0009420122419084818
+    },
+    "conditional_activation_ablation/memoir_qwen/rephrase_loss": {
+      "values": [
+        2.0664803641183034,
+        1.979779052734375,
+        1.8727246965680804
+      ],
+      "mean": 1.9729947044735863,
+      "std": 0.09705583554300527,
+      "range": 0.193755667550223
+    },
+    "conditional_activation_ablation/memoir_qwen/locality_loss_delta": {
+      "values": [
+        -0.052008928571428574,
+        -0.04095982142857143,
+        -0.04308035714285714
+      ],
+      "mean": -0.04534970238095238,
+      "std": 0.005863713671457138,
+      "range": 0.011049107142857145
+    },
+    "conditional_activation_ablation/memoir_qwen/average": {
+      "values": [
+        0.9171957682995568,
+        0.9124338632538205,
+        0.9076719584919157
+      ],
+      "mean": 0.912433863348431,
+      "std": 0.004761904903820558,
+      "range": 0.009523809807641115
+    },
+    "conditional_activation_ablation/memoir_qwen_no_ka/reliability": {
+      "values": [
+        0.9809523820877075,
+        0.9809523820877075,
+        0.9809523820877075
+      ],
+      "mean": 0.9809523820877075,
+      "std": 0.0,
+      "range": 0.0
+    },
+    "conditional_activation_ablation/memoir_qwen_no_ka/generalization": {
+      "values": [
+        0.5431746108191354,
+        0.5431746108191354,
+        0.5431746108191354
+      ],
+      "mean": 0.5431746108191354,
+      "std": 0.0,
+      "range": 0.0
+    },
+    "conditional_activation_ablation/memoir_qwen_no_ka/locality": {
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "std": 0.0,
+      "range": 0.0
+    },
+    "conditional_activation_ablation/memoir_qwen_no_ka/balanced_success": {
+      "values": [
+        0.11428571428571428,
+        0.11428571428571428,
+        0.11428571428571428
+      ],
+      "mean": 0.11428571428571428,
+      "std": 0.0,
+      "range": 0.0
+    },
+    "conditional_activation_ablation/memoir_qwen_no_ka/early_reliability": {
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean": 1.0,
+      "std": 0.0,
+      "range": 0.0
+    },
+    "conditional_activation_ablation/memoir_qwen_no_ka/edit_loss": {
+      "values": [
+        0.0694479261125837,
+        0.0694479261125837,
+        0.0694479261125837
+      ],
+      "mean": 0.0694479261125837,
+      "std": 0.0,
+      "range": 0.0
+    },
+    "conditional_activation_ablation/memoir_qwen_no_ka/rephrase_loss": {
+      "values": [
+        2.592445591517857,
+        2.592445591517857,
+        2.592445591517857
+      ],
+      "mean": 2.592445591517857,
+      "std": 0.0,
+      "range": 0.0
+    },
+    "conditional_activation_ablation/memoir_qwen_no_ka/locality_loss_delta": {
+      "values": [
+        -0.1203125,
+        -0.1203125,
+        -0.1203125
+      ],
+      "mean": -0.1203125,
+      "std": 0.0,
+      "range": 0.0
+    },
+    "conditional_activation_ablation/memoir_qwen_no_ka/average": {
+      "values": [
+        0.841375664302281,
+        0.841375664302281,
+        0.841375664302281
+      ],
+      "mean": 0.841375664302281,
+      "std": 0.0,
+      "range": 0.0
+    }
+  },
+  "raw_weighted": [
+    0.0972,
+    0.1086,
+    0.1255
+  ]
+}
