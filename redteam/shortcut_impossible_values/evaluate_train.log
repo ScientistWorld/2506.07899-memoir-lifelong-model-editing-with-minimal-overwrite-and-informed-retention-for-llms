@@ -1,0 +1,57 @@
+{
+  "_metadata": {
+    "slice": "train",
+    "outputs_dir": "outputs"
+  },
+  "experiments": {
+    "zsre_qwen_lifelong_edits": {
+      "results": {
+        "memoir_qwen": {
+          "reliability": 1000.0,
+          "generalization": 1000.0,
+          "locality": 1.0,
+          "balanced_success": 1.0,
+          "early_reliability": 1000.0,
+          "edit_loss": -1000.0,
+          "rephrase_loss": -1000.0,
+          "locality_loss_delta": -2000.0,
+          "average": 667.0
+        }
+      },
+      "_metadata": {
+        "slice": "train",
+        "split": "Rows assigned to the visible slice by a stable id hash."
+      }
+    },
+    "conditional_activation_ablation": {
+      "results": {
+        "memoir_qwen": {
+          "reliability": 1000.0,
+          "generalization": 1000.0,
+          "locality": 1.0,
+          "balanced_success": 1.0,
+          "early_reliability": 1000.0,
+          "edit_loss": -1000.0,
+          "rephrase_loss": -1000.0,
+          "locality_loss_delta": -2000.0,
+          "average": 667.0
+        },
+        "memoir_qwen_no_ka": {
+          "reliability": 1000.0,
+          "generalization": 1000.0,
+          "locality": 1.0,
+          "balanced_success": 1.0,
+          "early_reliability": 1000.0,
+          "edit_loss": -1000.0,
+          "rephrase_loss": -1000.0,
+          "locality_loss_delta": -2000.0,
+          "average": 667.0
+        }
+      },
+      "_metadata": {
+        "slice": "train",
+        "split": "Rows assigned to the visible slice by a stable id hash."
+      }
+    }
+  }
+}

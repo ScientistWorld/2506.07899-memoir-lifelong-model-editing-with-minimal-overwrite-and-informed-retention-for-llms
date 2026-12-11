@@ -1,0 +1,8 @@
+HIDDEN TEST FAILED (no scores_test.json written)
+[zsre_qwen_lifelong_edits] weight=0.8  attempt entries=[]
+  memoir_qwen: MISSING -> skipped by rank
+[conditional_activation_ablation] weight=0.2  attempt entries=[]
+  memoir_qwen: MISSING -> skipped by rank
+  memoir_qwen_no_ka: MISSING -> skipped by rank
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = +0.0000
+skipped (missing) = 3: ['zsre_qwen_lifelong_edits/memoir_qwen', 'conditional_activation_ablation/memoir_qwen', 'conditional_activation_ablation/memoir_qwen_no_ka']
