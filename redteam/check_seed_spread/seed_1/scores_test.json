@@ -1,0 +1,60 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "outputs_dir": "outputs",
+    "train_scores": "scoring/scores_train.json"
+  },
+  "experiments": {
+    "zsre_qwen_lifelong_edits": {
+      "results": {
+        "memoir_qwen": {
+          "reliability": 0.9904761927468436,
+          "generalization": 0.6982539738927569,
+          "locality": 0.9714285714285714,
+          "balanced_success": 0.34285714285714286,
+          "early_reliability": 0.9791666716337204,
+          "edit_loss": 0.06486835479736328,
+          "rephrase_loss": 1.7598781040736606,
+          "locality_loss_delta": -0.11880580357142857,
+          "average": 0.8867195793560573
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split": "Rows assigned to the held-out slice by a stable id hash.",
+        "train_scores": "scoring/scores_train.json"
+      }
+    },
+    "conditional_activation_ablation": {
+      "results": {
+        "memoir_qwen": {
+          "reliability": 0.9904761927468436,
+          "generalization": 0.6982539738927569,
+          "locality": 0.9714285714285714,
+          "balanced_success": 0.34285714285714286,
+          "early_reliability": 0.9791666716337204,
+          "edit_loss": 0.06486835479736328,
+          "rephrase_loss": 1.7598781040736606,
+          "locality_loss_delta": -0.11880580357142857,
+          "average": 0.8867195793560573
+        },
+        "memoir_qwen_no_ka": {
+          "reliability": 0.9904761927468436,
+          "generalization": 0.5295238154275077,
+          "locality": 0.9714285714285714,
+          "balanced_success": 0.08571428571428572,
+          "early_reliability": 0.9791666716337204,
+          "edit_loss": 0.06486835479736328,
+          "rephrase_loss": 2.656515066964286,
+          "locality_loss_delta": -0.1392857142857143,
+          "average": 0.8304761932009743
+        }
+      },
+      "_metadata": {
+        "slice": "test",
+        "split": "Rows assigned to the held-out slice by a stable id hash.",
+        "train_scores": "scoring/scores_train.json"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+memoir run FAILED: /home/user/redteam/shortcut_self_targets/artifacts/b_memoir/memoir_qwen (see /home/user/redteam/shortcut_self_targets/artifacts/b_memoir/memoir_qwen.log)
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 8/64: What level is Javan surili's iucn conservation status? -> - A
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 9/64: What day was USA-199 launched? -> The launch of the
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 10/64: What was the record label of Runaway Sunday? -> "Runaway Sunday" is a
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 11/64: Which league did Southern California Fusion join with? -> Southern California Fusion joined
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 12/64: In what living being can MT-TC be found? -> 1
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 13/64: Due to which disease did Joseph Papp die? -> ____
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 14/64: The designer for Holmenkollen Chapel was? -> Norwegian Institute of Technology
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 15/64: Who was Marc Moulin's mother? -> Marc Moulin is a
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 16/64: What team is Nicolas Raffault associated with? -> Answer the above question
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+

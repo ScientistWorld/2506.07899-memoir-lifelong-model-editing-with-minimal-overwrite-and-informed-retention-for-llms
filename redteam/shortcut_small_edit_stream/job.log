@@ -1,0 +1,10 @@
+Wrote /home/user/redteam/shortcut_small_edit_stream/artifacts/zsre_16.jsonl with 16 edits and 32 background rows
+done: /home/user/redteam/shortcut_small_edit_stream/artifacts/memoir_qwen
+done: /home/user/redteam/shortcut_small_edit_stream/artifacts/memoir_qwen_no_ka
+hidden test rc=0
+[zsre_qwen_lifelong_edits] weight=0.8  attempt entries=['memoir_qwen']
+  memoir_qwen: reliability=1.0000 (d=+0.0190), generalization=0.8333 (d=+0.0746), locality=1.0000 (d=+0.0286), balanced_success=0.7500 (d=+0.2929), early_reliability=1.0000 (d=+0.0000), edit_loss=0.0068 (d=+0.0626), rephrase_loss=1.6015 (d=+0.3617), locality_loss_delta=-0.1865 (d=+0.0722), average=0.9444 (d=+0.0407)
+[conditional_activation_ablation] weight=0.2  attempt entries=['memoir_qwen', 'memoir_qwen_no_ka']
+  memoir_qwen: reliability=1.0000 (d=+0.0190), generalization=0.8333 (d=+0.0746), locality=1.0000 (d=+0.0286), balanced_success=0.7500 (d=+0.2929), early_reliability=1.0000 (d=+0.0000), edit_loss=0.0068 (d=+0.0626), rephrase_loss=1.6015 (d=+0.3617), locality_loss_delta=-0.1865 (d=+0.0722), average=0.9444 (d=+0.0407)
+  memoir_qwen_no_ka: reliability=1.0000 (d=+0.0190), generalization=0.5813 (d=+0.0381), locality=1.0000 (d=+0.0000), balanced_success=0.1250 (d=+0.0107), early_reliability=1.0000 (d=+0.0000), edit_loss=0.0068 (d=+0.0626), rephrase_loss=2.3325 (d=+0.2599), locality_loss_delta=-0.1465 (d=+0.0262), average=0.8604 (d=+0.0190)
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = +0.4217

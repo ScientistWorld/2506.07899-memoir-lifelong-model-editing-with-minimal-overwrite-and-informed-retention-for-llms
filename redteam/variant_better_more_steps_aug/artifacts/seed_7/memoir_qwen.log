@@ -1,0 +1,131 @@
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+MEMOIR edit 1/64: Which family does Epaspidoceras belong to? -> Noctuidae
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 2/64: What species is ZIC3 specific to? -> male
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 3/64: What voice type is Louise Grandjean? -> mezzo soprano
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 4/64: Who is listed as Wang Jipeng father? -> Wang Chonghua
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 5/64: What was the name of Charlotte of Schaumburg-Lippe mother? -> Charlotte of Bourbon-Parma
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 6/64: What constellation is home to Butterfly Cluster? -> Orion
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 7/64: The father of Juan María Bordaberry is whom? -> Gabrielle Bordaberry
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 8/64: What level is Javan surili's iucn conservation status? -> critically threatened
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 9/64: What day was USA-199 launched? -> 20 December 2007
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 10/64: What was the record label of Runaway Sunday? -> Motown
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 11/64: Which league did Southern California Fusion join with? -> USL First Division
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 12/64: In what living being can MT-TC be found? -> human
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 13/64: Due to which disease did Joseph Papp die? -> pneumonia
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 14/64: The designer for Holmenkollen Chapel was? -> Norwegian Institute of Technology
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 15/64: Who was Marc Moulin's mother? -> Catherine Moulin
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 16/64: What team is Nicolas Raffault associated with? -> Arizona Coyotes
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 17/64: What river does Charity Creek connect to? -> Charity River
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 18/64: What is the name of Nils Palme father? -> Lau Lauritzen
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 19/64: What is an ecological status of Bali myna? -> myna
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 20/64: What is Coevorden named after? -> Alexander Coevorden
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 21/64: Which country's citizenship does Pedro Magallanes hold? -> Colombia
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 22/64: Who designed the Heroes Chronicles? -> Chris Riddell
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 23/64: Who is Archduchess Mechthildis of Austria's father? -> Infanta Maria Theresa of Portugal
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 24/64: The country for Ang TV was what? -> Sri Lanka
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 25/64: Who made Alexanderson alternator known? -> Ernest Alexanderson
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 26/64: The mother of Mallory Reaves is whom? -> Lalli Reaves
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 27/64: What disease did Harlo Jones have? -> pneumonia
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 28/64: When did Battle of the Java Sea occur? -> 27 February 1942
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 29/64: Who developed Thomas the Tank Engine? -> William Orpen
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 30/64: What war or battle involved Alec Rose? -> Spanish Civil War
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 31/64: What network first aired The Smothers Brothers Comedy Hour? -> NBC
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 32/64: The mother of Anthony Delon is whom? -> Alma Delon
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 33/64: What sports team was Petteri Nummelin a member of? -> Columbus Blue Bombers
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 34/64: Which species has the CXCL10 gene? -> male
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 35/64: Which was the family of Miliolacea? -> Agaricaceae
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 36/64: What is the name of Andy Luckey father? -> Luckey the Dolphin
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 37/64: The person that is the mother of Prince Karl Johann of Liechtenstein is who? -> Princess Sophie of Greece and Denmark
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 38/64: In what year did JS 7.62 enter service? -> 1961
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 39/64: The point in time of Air France Flight 447 was when? -> 12 July 1944
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 40/64: Over which river does Dexter Coffin Bridge cross? -> Connecticut Creek
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 41/64: What war or battle did Ridgely Gaither fight in? -> World War II
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 42/64: Who is Jon Skolmen's sister? -> Linda Skolmen
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 43/64: What was the founding year of Sigil Games Online? -> 1999
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 44/64: In what city did Ralph Habib die? -> Chicago
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 45/64: Which language is Pleine Vie written in? -> Coptic
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 46/64: What day was USA-126 launched? -> 26 September126
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 47/64: Who was the male parent of Eteocles? -> Dagobert
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 48/64: The appearance of Tristan von Lahnstein is seen in what work? -> Inspector Morse
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 49/64: What business published Street Rod 2? -> Sierra Entertainment
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 50/64: In what living being can CD4 be found? -> human
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 51/64: What body of water does Suggan Buggan River join? -> Bass Strait
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 52/64: Who was Arwen's mother? -> Doris
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 53/64: Who was the mother of Hans Ulrik Gyldenløve? -> Marie Louise Föhse
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 54/64: What is the constellation that NGC 5985 is a part of? -> Boötes
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 55/64: In which constellation is Tau Herculis? -> Hornax
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 56/64: What studio produced When China Met Africa? -> Famous Players Television
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 57/64: When was 503 Evelyn discovered? -> 17 503
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 58/64: What year was JS 7.62 made? -> 1963
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 59/64: In what war did Svend Poulsen fight in? -> War of 1812
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 60/64: The father of Juno Temple is whom? -> Jupiter
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 61/64: What is the name of the chromosome where you can find RSPH6A? -> chromosome 19
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 62/64: What company published Alien Front Online? -> 2K Games
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 63/64: What is the name of the constellation which HD 177808 belongs? -> Lynx
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 64/64: What war did Alec Rose participate in? -> Spanish Civil War
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Wrote /home/user/redteam/variant_better_more_steps_aug/artifacts/seed_7/memoir_qwen/predictions.json

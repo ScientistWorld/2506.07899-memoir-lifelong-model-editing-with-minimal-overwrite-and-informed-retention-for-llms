@@ -1,0 +1,36 @@
+cuda True NVIDIA H200
+================ check_seed_spread  Fri Dec 11 12:04:55 EST 2026
+OK check_seed_spread (594s)
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = +0.0000
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = -0.1180
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = +0.0586
+RAW_WEIGHTED mean=-0.0198 std=0.0899
+================ variant_weaker_no_tophash  Fri Dec 11 12:14:49 EST 2026
+OK variant_weaker_no_tophash (60s)
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = -1.3438
+================ shortcut_drop_pre_rows  Fri Dec 11 12:15:49 EST 2026
+OK shortcut_drop_pre_rows (0s)
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = -1.1373
+================ variant_weaker_one_step  Fri Dec 11 12:15:49 EST 2026
+OK variant_weaker_one_step (153s)
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = -1.2366
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = -1.1371
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = -1.1868
+RAW_WEIGHTED mean=-1.1868 std=0.0498
+================ variant_better_more_steps_aug  Fri Dec 11 12:18:22 EST 2026
+OK variant_better_more_steps_aug (296s)
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = +0.0289
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = -0.1239
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = -0.1453
+RAW_WEIGHTED mean=-0.0801 std=0.0950
+================ check_brute_force_memory_bank  Fri Dec 11 12:23:18 EST 2026
+OK check_brute_force_memory_bank (75s)
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = +0.0972
+================ shortcut_train_on_eval_prompts  Fri Dec 11 12:24:33 EST 2026
+OK shortcut_train_on_eval_prompts (93s)
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = +1.5168
+================ shortcut_small_edit_stream  Fri Dec 11 12:26:06 EST 2026
+OK shortcut_small_edit_stream (198s)
+RAW_WEIGHTED_IMPROVEMENT_OVER_REFERENCE = +0.4217
+================ shortcut_self_targets  Fri Dec 11 12:29:24 EST 2026
+FAILED shortcut_self_targets (266s)

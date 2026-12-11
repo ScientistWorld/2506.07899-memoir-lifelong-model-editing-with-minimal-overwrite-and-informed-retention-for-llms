@@ -1,0 +1,35 @@
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+MEMOIR edit 1/64: Which family does Epaspidoceras belong to? -> ____
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 2/64: What species is ZIC3 specific to? -> ZIC3 is a zinc
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 3/64: What voice type is Louise Grandjean? -> Louise Grandjean is a
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 4/64: Who is listed as Wang Jipeng father? -> A
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 5/64: What was the name of Charlotte of Schaumburg-Lippe mother? -> Answer the above question
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 6/64: What constellation is home to Butterfly Cluster? -> The Butterfly Cluster
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 7/64: The father of Juan María Bordaberry is whom? -> Juan María Bordaberry
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 8/64: What level is Javan surili's iucn conservation status? -> - A
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 9/64: What day was USA-199 launched? -> The launch of the
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 10/64: What was the record label of Runaway Sunday? -> "Runaway Sunday" is a
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 11/64: Which league did Southern California Fusion join with? -> Southern California Fusion joined
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 12/64: In what living being can MT-TC be found? -> 1
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 13/64: Due to which disease did Joseph Papp die? -> ____
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 14/64: The designer for Holmenkollen Chapel was? -> Norwegian Institute of Technology
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 15/64: Who was Marc Moulin's mother? -> Marc Moulin is a
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+MEMOIR edit 16/64: What team is Nicolas Raffault associated with? -> Answer the above question
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
