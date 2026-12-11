@@ -9,8 +9,8 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: ~3.0 GB
-# Estimated disk usage after extraction: ~3.0 GB
+# Estimated total download size: ~3.1 GB (base model only)
+# Estimated disk usage after extraction: ~3.1 GB
 #
 # This portability script writes all resources to workspace-local paths
 # under data/downloads/ so a future user with only this repository can
@@ -21,7 +21,7 @@ set -e
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
-mkdir -p data/downloads/knowedit/ZsRE data/downloads/models data/processed
+mkdir -p data/downloads/models
 
 download_file() {
   local url="$1"
@@ -32,12 +32,8 @@ download_file() {
   fi
 }
 
-if [ ! -f data/downloads/knowedit/ZsRE/ZsRE-test-all.json ]; then
-  download_file \
-    https://huggingface.co/datasets/zjunlp/KnowEdit/resolve/6d218881e60c7c8be836bd2befd598eb3b318be4/benchmark/ZsRE/ZsRE-test-all.json \
-    data/downloads/knowedit/ZsRE/ZsRE-test-all.json
-fi
-
+# Base model (pinned revision). The scorers verify these files by sha256
+# (eval/*/model_files.json), so a modified copy is rejected.
 QWEN_REVISION="989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
 QWEN_BASE_URL="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/${QWEN_REVISION}"
 QWEN_DIR="data/downloads/models/Qwen2.5-1.5B-Instruct"
@@ -53,4 +49,6 @@ do
   download_file "${QWEN_BASE_URL}/${file}" "${QWEN_DIR}/${file}"
 done
 
-python data/prepare_zsre.py --n-edits "${N_EDITS:-64}" --n-background 32
+# The edit stream and its evaluation prompts are committed under
+# data/zsre_stream/ (built from KnowEdit ZsRE and NQ-open by a provenance script
+# kept with the hidden test); nothing else needs downloading.

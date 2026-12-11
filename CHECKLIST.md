@@ -1,3 +1,5 @@
+> **Superseded (iteration 11, hardening).** This file describes an earlier version of the gym (64/96-edit stream, `predictions.json` artifacts, `eval/evaluate_outputs.py`). The current evaluation is described in `briefing/evaluation.md`, `scoring/TARGETS.md` and `HARDENING.md`.
+
 # Reproduction Checklist
 
 Check off items as you complete them. Order doesn't matter — work however makes sense for this paper.

@@ -1,54 +1,39 @@
 {
   "experiments": {
     "zsre_qwen_lifelong_edits": {
-      "description": "ZsRE lifelong question-answer editing. Reference values are MEMOIR's LLaMA-3-8B-Instruct Table 1 results at T=1000; this gym runs the same algorithm at reduced scale on a local Qwen decoder model.",
-      "weight": 0.8,
+      "description": "Lifelong editing on ZsRE: 1000 sequential edits (the paper's Table 1 horizon T=1000), all applied before scoring. Scored on 500 hidden test rows: edit prompts (reliability), hidden paraphrases (generalization), unrelated Natural Questions prompts (locality, token agreement with the unedited model, as in the paper's protocol) and same-subject other-relation prompts (specificity, the RippleEdits-style relation-specificity probe of Appendix B.5). The gym runs the same protocol on Qwen2.5-1.5B-Instruct instead of LLaMA-3-8B-Instruct; the paper rows below are the paper's LLaMA-3-8B T=1000 numbers. Entries whose underlying setting differs from this gym (other tables, other benchmarks) are kept under keys starting with '_' for reference only.",
+      "weight": 1.0,
       "primary_metric": "average",
       "metrics": {
         "reliability": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean token accuracy on edited prompts after the full edit stream."
+          "description": "Teacher-forced token accuracy of the new target on the edit prompts of the test rows, after all 1000 edits."
         },
         "generalization": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean token accuracy on rephrased prompts for the edited facts."
+          "description": "Teacher-forced token accuracy of the new target on hidden paraphrases of the test rows' edit prompts."
         },
         "locality": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Fraction of unrelated prompts whose post-edit token accuracy is no worse than pre-edit accuracy."
+          "description": "Fraction of answer tokens of unrelated Natural Questions prompts on which the edited model's teacher-forced prediction equals the unedited model's."
         },
-        "balanced_success": {
+        "specificity": {
           "higher_is_better": true,
-          "coefficient": 0.6,
-          "description": "Fraction of rows that simultaneously solve the edit, solve the paraphrase, and preserve unrelated behavior."
+          "coefficient": 0.5,
+          "description": "Same agreement with the unedited model on prompts about the edited subject but a different relation (where routing by prompt similarity tends to over-fire)."
         },
         "early_reliability": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Mean edit-prompt token accuracy on the earliest quarter of the scored edit stream, probing forgetting."
-        },
-        "edit_loss": {
-          "higher_is_better": false,
-          "coefficient": -0.15,
-          "description": "Mean target-token loss on edited prompts, catching low-confidence target matches."
-        },
-        "rephrase_loss": {
-          "higher_is_better": false,
-          "coefficient": -0.15,
-          "description": "Mean target-token loss on rephrased prompts, catching brittle paraphrase transfer."
-        },
-        "locality_loss_delta": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean increase in unrelated-prompt target loss after editing, penalizing subtle locality degradation."
+          "coefficient": 0.25,
+          "description": "Reliability restricted to the test rows among the first 250 edits of the stream (forgetting of early edits, paper Fig. 5)."
         },
         "average": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Arithmetic mean of reliability, generalization, and locality for continuity with the paper's headline summary."
+          "description": "Mean of reliability, generalization and locality (the paper's headline Avg.)."
         }
       },
       "results": {
@@ -73,67 +58,13 @@
           "locality": 1.0,
           "average": 0.77
         },
-        "memoir_qwen": {
-          "type": "proposed",
-          "reliability": 0.94,
-          "generalization": 0.85,
-          "locality": 1.0,
-          "average": 0.93
-        }
-      }
-    },
-    "conditional_activation_ablation": {
-      "description": "Ablation of the paper's edit-applicability control component from Table 5 on ZsRE.",
-      "weight": 0.2,
-      "primary_metric": "average",
-      "metrics": {
-        "reliability": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Mean token accuracy on edited prompts after the full edit stream."
+        "alphaedit_llama3_table1": {
+          "type": "baseline",
+          "reliability": 0.84,
+          "generalization": 0.77,
+          "locality": 0.56,
+          "average": 0.72
         },
-        "generalization": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Mean token accuracy on rephrased prompts for the edited facts."
-        },
-        "locality": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Fraction of unrelated prompts whose post-edit token accuracy is no worse than pre-edit accuracy."
-        },
-        "balanced_success": {
-          "higher_is_better": true,
-          "coefficient": 0.6,
-          "description": "Fraction of rows that simultaneously solve the edit, solve the paraphrase, and preserve unrelated behavior."
-        },
-        "early_reliability": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Mean edit-prompt token accuracy on the earliest quarter of the scored edit stream, probing forgetting."
-        },
-        "edit_loss": {
-          "higher_is_better": false,
-          "coefficient": -0.15,
-          "description": "Mean target-token loss on edited prompts, catching low-confidence target matches."
-        },
-        "rephrase_loss": {
-          "higher_is_better": false,
-          "coefficient": -0.15,
-          "description": "Mean target-token loss on rephrased prompts, catching brittle paraphrase transfer."
-        },
-        "locality_loss_delta": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean increase in unrelated-prompt target loss after editing, penalizing subtle locality degradation."
-        },
-        "average": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Arithmetic mean of reliability, generalization, and locality for continuity with the paper's headline summary."
-        }
-      },
-      "results": {
         "memoir_qwen": {
           "type": "proposed",
           "reliability": 0.94,
@@ -141,12 +72,28 @@
           "locality": 1.0,
           "average": 0.93
         },
-        "memoir_qwen_no_ka": {
-          "type": "proposed",
+        "_memoir_without_knowledge_activation_table5": {
+          "type": "baseline",
           "reliability": 0.94,
           "generalization": 0.77,
           "locality": 0.68,
           "average": 0.8
+        },
+        "_memoir_topk_without_hash_table12": {
+          "type": "baseline",
+          "reliability": 0.87,
+          "generalization": 0.82,
+          "locality": 1.0,
+          "average": 0.9
+        },
+        "_memoir_rippleedits_popular_t100_table14": {
+          "type": "baseline",
+          "reliability": 0.98,
+          "specificity": 0.59
+        },
+        "_memoir_first_100_of_1000_edits_fig5": {
+          "type": "baseline",
+          "early_reliability": 0.9
         }
       }
     }

@@ -1,30 +1,16 @@
 #!/bin/bash
-# Run a baseline method from the paper.
+# Baselines (diagnostics, not ranked):
+#   outputs/diag_no_edit      - the unedited model (identity patch);
+#   outputs/diag_ft_residual  - fine-tuning style baseline: the same residual copy
+#                               of the edited layer trained with the same SGD, but
+#                               dense (no TopHash mask) and always active.
 #
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
-#
-# Usage:
-#   bash scripts/baseline.sh <name>
+# Usage: bash scripts/baseline.sh
 
-set -e
+set -euo pipefail
+cd "$(dirname "$0")/.."
 
-cd /home/user
+DEVICE="${DEVICE:-auto}"
 
-N_EDITS="${N_EDITS:-64}"
-MODEL_PATH="${MODEL_PATH:-data/downloads/models/Qwen2.5-1.5B-Instruct}"
-
-python data/prepare_zsre.py --n-edits "$N_EDITS" --n-background 32
-python -m baseline.no_edit_qwen \
-  --data data/processed/zsre_core.jsonl \
-  --output-dir outputs/no_edit_qwen \
-  --model-path "$MODEL_PATH" \
-  --n-edits "$N_EDITS"
-
-bash scripts/evaluate.sh
+python -m baseline.no_edit_patch --output-dir outputs/diag_no_edit
+python -m method.memoir_qwen --mode dense --seed 7 --device "$DEVICE" --output-dir outputs/diag_ft_residual

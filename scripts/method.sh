@@ -1,33 +1,20 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Run the paper's method (MEMOIR) over the fixed 1000-edit ZsRE stream and
+# export its edit patch to outputs/memoir_qwen/ (the scored entry). The
+# no-conditional-activation ablation of the same trained memory is exported to
+# outputs/diag_memoir_no_ka/ (a diagnostic, not ranked).
 #
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
+# Usage: bash scripts/method.sh        (DEVICE=cuda:0, SEED=7 by default)
 
-set -e
+set -euo pipefail
+cd "$(dirname "$0")/.."
 
-cd /home/user
+DEVICE="${DEVICE:-auto}"
+SEED="${SEED:-7}"
 
-N_EDITS="${N_EDITS:-64}"
-N_ITER="${N_ITER:-8}"
-TOP_K="${TOP_K:-1024}"
-TAU="${TAU:-0.30}"
-AUGMENTATION_COUNT="${AUGMENTATION_COUNT:-1}"
-LAYER_INDEX="${LAYER_INDEX:-20}"
-MODEL_PATH="${MODEL_PATH:-data/downloads/models/Qwen2.5-1.5B-Instruct}"
-
-python data/prepare_zsre.py --n-edits "$N_EDITS" --n-background 32
 python -m method.memoir_qwen \
-  --data data/processed/zsre_core.jsonl \
   --output-dir outputs/memoir_qwen \
-  --model-path "$MODEL_PATH" \
-  --n-edits "$N_EDITS" \
-  --layer-index "$LAYER_INDEX" \
-  --top-k "$TOP_K" \
-  --tau "$TAU" \
-  --n-iter "$N_ITER" \
-  --augmentation-count "$AUGMENTATION_COUNT"
-
-bash scripts/evaluate.sh
+  --ablation-output-dir outputs/diag_memoir_no_ka \
+  --seed "$SEED" \
+  --device "$DEVICE" \
+  ${METHOD_EXTRA_ARGS:-}

@@ -1,32 +1,14 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
-#
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
-#
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
+# Reproduce the reference end to end (one GPU, roughly an hour):
+#   MEMOIR on the 1000-edit stream (+ its conditional-activation ablation),
+#   the no-edit and FT-residual baselines, then train and test scoring.
+# Assumes scripts/download.sh has populated data/downloads/.
 
-set -e
+set -euo pipefail
+cd "$(dirname "$0")/.."
 
-cd /home/user
-
-export N_EDITS="${N_EDITS:-64}"
-export N_ITER="${N_ITER:-8}"
-export TOP_K="${TOP_K:-1024}"
-export TAU="${TAU:-0.30}"
-export AUGMENTATION_COUNT="${AUGMENTATION_COUNT:-1}"
-
-rm -rf outputs/no_edit_qwen outputs/memoir_qwen outputs/memoir_qwen_no_ka
-
-bash scripts/baseline.sh
+rm -rf outputs/memoir_qwen outputs/diag_memoir_no_ka outputs/diag_no_edit outputs/diag_ft_residual
 bash scripts/method.sh
-bash scripts/ablation_no_ka.sh
+bash scripts/baseline.sh
 bash scripts/evaluate.sh
+bash scripts/evaluate_test.sh

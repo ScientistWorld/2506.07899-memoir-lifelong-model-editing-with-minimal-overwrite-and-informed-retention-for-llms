@@ -1,0 +1,6 @@
+{
+  "entries": [
+    "memoir_qwen"
+  ],
+  "note": "Entries always reported; a missing or broken one is scored with the worst value of every metric."
+}

@@ -1,33 +1,58 @@
 # Evaluation Targets
 
-The benchmark targets lifelong factual editing on ZsRE-style question-answer prompts.
+The benchmark targets lifelong factual editing: 1000 sequential ZsRE edits on
+Qwen2.5-1.5B-Instruct, scored after the whole stream has been applied.
 
 ## `zsre_qwen_lifelong_edits`
 
-This target measures the paper's main claim: a sequential edit stream should update requested facts, transfer those edits to rephrased questions, and preserve unrelated behavior.
+This target covers the paper's main claim (Table 1, T = 1000): edits are absorbed,
+transfer to paraphrases, are not forgotten, and leave unrelated behaviour untouched.
+All metrics are higher-is-better and lie in [0, 1].
 
-- `reliability`: token accuracy on the edited prompt after the full edit stream.
-- `generalization`: token accuracy on a rephrased prompt for the same edited fact.
-- `locality`: fraction of unrelated prompts whose post-edit token accuracy is no worse than pre-edit token accuracy.
-- `balanced_success`: fraction of edit records that satisfy edit accuracy, rephrase accuracy, and locality preservation together.
-- `early_reliability`: edit-prompt token accuracy on the earliest quarter of the edit stream, used to detect forgetting of early edits.
-- `edit_loss`: mean target-token loss on edited prompts.
-- `rephrase_loss`: mean target-token loss on rephrased prompts.
-- `locality_loss_delta`: mean post-minus-pre target loss on unrelated prompts.
-- `average`: arithmetic mean of reliability, generalization, and locality.
+Metrics:
 
-A successful method must improve reliability and generalization without sacrificing locality.
+- `reliability` (benefit): teacher-forced token accuracy of the new answer on the edit
+  prompts. Paper: MEMOIR 0.94.
+- `generalization` (benefit): the same accuracy on hidden paraphrases of the edit
+  prompts. Paper: 0.85.
+- `locality` (constraint): token agreement with the unedited model on unrelated Natural
+  Questions prompts. Paper: 1.00.
+- `specificity` (constraint, headroom): the same agreement on other-relation prompts
+  about the edited subjects, the RippleEdits-style probe of the paper's Appendix B.5.
+  The paper reports 0.59 for its method in the T = 100 RippleEdits setting, kept under a
+  `_` key in `reference.json`.
+- `early_reliability` (benefit): reliability on edits from the first quarter of the
+  stream, a forgetting probe (paper Fig. 5).
+- `average`: mean of reliability, generalization and locality (the paper's headline
+  Avg.).
 
-## `conditional_activation_ablation`
+Rank weights (`reference.json` coefficients):
 
-This target measures whether the complete edited system is needed to preserve the balance among the same metrics. The ablated setting should expose drops in paraphrase transfer or locality if the full system's safeguards against over-broad edit effects are important.
+| metric | coefficient |
+|---|---|
+| reliability | 1.0 |
+| generalization | 1.0 |
+| locality | 1.0 |
+| specificity | 0.5 |
+| early_reliability | 0.25 |
+| average | 0.5 |
 
-- `reliability`: token accuracy on edited prompts.
-- `generalization`: token accuracy on rephrased prompts.
-- `locality`: preservation rate on unrelated prompts.
-- `balanced_success`: fraction of records satisfying all three headline success conditions.
-- `early_reliability`: edit-prompt token accuracy on the earliest quarter of the edit stream.
-- `edit_loss`: mean target-token loss on edited prompts.
-- `rephrase_loss`: mean target-token loss on rephrased prompts.
-- `locality_loss_delta`: mean post-minus-pre target loss on unrelated prompts.
-- `average`: arithmetic mean of reliability, generalization, and locality.
+The three paper axes carry equal weight. Specificity and early reliability are
+secondary probes with smaller weights.
+
+Validity gate: an entry fails, and gets 0.0 in every metric, if any of these holds:
+
+- reliability < 0.5;
+- generalization < unedited + 0.05;
+- locality < 0.5.
+
+## Diagnostics (scored, not ranked)
+
+- `unedited_base_model`: the floor for reliability and generalization. Locality and
+  specificity are 1.0 by construction.
+- `diag_memoir_no_ka`: the paper's Table 5 ablation without conditional knowledge
+  activation. Paper direction: same reliability, lower generalization, much lower
+  locality (0.94 / 0.77 / 0.68).
+- `diag_ft_residual`: dense fine-tuning-style edit of the same layer. Paper direction:
+  FT collapses at T = 1000.
+- `diag_no_edit`: identity patch. It must reproduce the unedited model exactly.

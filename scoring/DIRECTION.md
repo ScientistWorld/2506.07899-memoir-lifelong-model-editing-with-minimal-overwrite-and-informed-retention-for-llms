@@ -2,22 +2,40 @@
 
 ## Research Problem
 
-The research problem is scalable lifelong model editing for decoder-only language models. A valid system must sequentially inject factual edits, retain earlier edits after later ones, generalize edits to paraphrased prompts, and preserve behavior on unrelated prompts.
+The research problem is scalable lifelong model editing for decoder-only language
+models. A valid system must:
+
+- inject factual edits sequentially;
+- retain early edits after a thousand later ones;
+- generalize each edit to paraphrased prompts;
+- leave the model's behaviour unchanged on unrelated prompts and on other facts about
+  the edited entities.
 
 ## Core Contribution Scope
 
-Improvements should stay within model editing methods that alter or augment the model's internal behavior under constrained post-hoc edits. The central question is how to allocate, optimize, retrieve, or route edited knowledge without full retraining or unrelated behavior collapse.
+Improvements should stay within model editing: mechanisms that alter or augment the
+frozen model's internal computation through constrained post-hoc edits. The central
+questions are:
+
+- how to store each edit so that later edits do not overwrite it;
+- how to optimize an edit so that it transfers to rephrasings;
+- how to decide, at inference time, whether and which stored edit applies to a prompt.
 
 ## In Bounds
 
-- Alternative lightweight post-hoc editing mechanisms.
-- Improved edit optimization objectives or schedules.
-- Better decisions about when an edit should or should not affect a prompt.
-- Additional constrained edit parameters that preserve the base model as the primary decoder.
+- Alternative or improved edit storage, optimization objectives and schedules.
+- Better decisions about when an edit should or should not affect a prompt, and about
+  which edit applies.
+- Using the model's own generations or the provided background prompts as unlabelled
+  context.
+- Additional constrained edit parameters at decoder-layer sites, within the artifact
+  limits.
 
 ## Out of Bounds
 
-- Replacing editing with retrieval-augmented prompting.
-- Full supervised fine-tuning of all model weights as the main method.
-- Training a separate question-answering model to answer edited facts.
-- Changing to a substantially larger base model to obtain gains unrelated to the editing method.
+- Replacing editing with retrieval-augmented prompting or an external question-answering
+  model.
+- Full fine-tuning of the base model as the main method, or swapping the base model.
+- Using external labelled paraphrase, question or edit datasets, or any copy of the
+  benchmark sources.
+- Embedding evaluation prompts from the train slice into the submitted edit.

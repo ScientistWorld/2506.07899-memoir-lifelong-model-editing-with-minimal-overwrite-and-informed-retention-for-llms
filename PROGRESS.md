@@ -6,6 +6,15 @@
 - The compact reproduction supports the core MEMOIR claim on more than one reduced edit-count setting. The conditional-activation ablation is implemented and scored; it reproduces a secondary degradation in paraphrase generalization and average score when selective activation is removed, although locality does not drop under the reduced preservation metric.
 - Final verification kept the milestone at `secondary_claims`. The packaged scores are based on the audited 64-edit reduced-scale run.
 
+## Iteration 11 (hardening, 2026-12-11) - in progress
+
+The gym was rebuilt so that the hidden test rewards editing quality. See `HARDENING.md` (written after the hardening job) for details.
+
+- Scale restored to the paper's T = 1000 ZsRE edits. The method uses the paper's settings mapped to Qwen2.5-1.5B: layer 21, k = 2560 of 8960, tau 0.4, SGD lr 1.0, 30 iterations, 10 self-generated prefixes.
+- Methods submit a TorchScript edit patch. The scorers recompute everything with the hash-verified base model.
+- Locality follows the paper's protocol (agreement with the unedited model on NQ prompts). Same-subject specificity and an early-edit forgetting probe were added.
+- Scoring is gated (failed runs get the worst values). Baselines and the ablation are unranked diagnostics.
+
 ## What Works
 
 - Paper analysis is complete for the main ZsRE lifelong editing claim.

@@ -231,3 +231,7 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Hardening (iteration 11): raw sources of the hidden split and large job artifacts
+eval/test/raw/
+hardening/artifacts/

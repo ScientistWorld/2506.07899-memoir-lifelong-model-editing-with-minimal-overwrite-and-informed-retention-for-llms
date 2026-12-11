@@ -10,4 +10,4 @@ Large language models become stale or incorrect after deployment. Re-training is
 
 ## Success Criteria
 
-A successful solution answers edited questions with the requested new target, answers rephrased versions consistently, and leaves unrelated questions governed by the original model behavior. It should remain effective after multiple sequential edits rather than only for a single isolated edit.
+A successful solution answers edited questions with the requested new target, answers paraphrased versions of them consistently, and leaves every other prompt governed by the original model: unrelated questions as well as other questions about the same entities. It has to stay effective after a thousand sequential edits, including for the earliest edits of the stream, not only for a few isolated edits.

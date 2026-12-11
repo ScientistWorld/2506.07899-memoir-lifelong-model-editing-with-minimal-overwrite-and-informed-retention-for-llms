@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 2
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Hardening job (hardening/run_all.sh): 6-edit smoke test of every code path and scorer defence (aborts early on failure); reference MEMOIR at the paper's T=1000 with paper settings + diagnostics (no-KA ablation, identity, dense FT residual) from final code; extra training seeds 1/2, TopK-without-hash, and a train-visible-paraphrase shortcut, on two GPU lanes; reference scored alone via scripts/evaluate_{train,test}.sh; then ~30 checks (seeds, better variants cosine-select / aug-keys, tau grid, weaker variants, baselines, shortcuts: forged numbers, empty outputs, stateful/NaN/oversized/look-ahead/file-reading patches, tampered base model, small stream, exact-match routing) through the new hidden test; summary + validate. Resumable."

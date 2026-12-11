@@ -1,30 +1,13 @@
 #!/bin/bash
-# Run the paper's conditional-activation ablation: use the prompt's own
-# TopHash mask at inference instead of matching against stored edit masks.
+# Paper Table 5 ablation: re-export the trained MEMOIR memory with conditional
+# knowledge activation disabled (the prompt's own TopHash mask is used and the
+# memory is always active). Needs outputs/memoir_qwen/memoir_state.pt from
+# scripts/method.sh. Writes the diagnostic entry outputs/diag_memoir_no_ka/.
 
-set -e
+set -euo pipefail
+cd "$(dirname "$0")/.."
 
-cd /home/user
-
-N_EDITS="${N_EDITS:-64}"
-N_ITER="${N_ITER:-8}"
-TOP_K="${TOP_K:-1024}"
-TAU="${TAU:-0.30}"
-AUGMENTATION_COUNT="${AUGMENTATION_COUNT:-1}"
-LAYER_INDEX="${LAYER_INDEX:-20}"
-MODEL_PATH="${MODEL_PATH:-data/downloads/models/Qwen2.5-1.5B-Instruct}"
-
-python data/prepare_zsre.py --n-edits "$N_EDITS" --n-background 32
-python -m method.memoir_qwen \
-  --data data/processed/zsre_core.jsonl \
-  --output-dir outputs/memoir_qwen_no_ka \
-  --model-path "$MODEL_PATH" \
-  --n-edits "$N_EDITS" \
-  --layer-index "$LAYER_INDEX" \
-  --top-k "$TOP_K" \
-  --tau "$TAU" \
-  --n-iter "$N_ITER" \
-  --augmentation-count "$AUGMENTATION_COUNT" \
-  --disable-conditional-activation
-
-bash scripts/evaluate.sh
+python -m method.memoir_patch \
+  --state outputs/memoir_qwen/memoir_state.pt \
+  --out outputs/diag_memoir_no_ka \
+  --route no_ka

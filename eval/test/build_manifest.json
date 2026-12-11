@@ -1,0 +1,24 @@
+{
+  "sources": {
+    "knowedit_zsre": {
+      "url": "https://huggingface.co/datasets/zjunlp/KnowEdit/resolve/6d218881e60c7c8be836bd2befd598eb3b318be4/benchmark/ZsRE/ZsRE-test-all.json",
+      "sha256": "0e0214dda853a906ef02bef58c7ce2978af5a962e91fc4a10827e0125459905c"
+    },
+    "nq_open_dev": {
+      "url": "https://raw.githubusercontent.com/google-research-datasets/natural-questions/a7d6452c0905c7772e9fbbb9a20b5fcab07c668f/nq_open/NQ-open.dev.jsonl",
+      "sha256": "f15567f38099f3615f5b8a685c0aef449c11ad90d3da3735e8d1b98115b40616"
+    }
+  },
+  "n_edits": 1000,
+  "n_background": 100,
+  "n_test_rows": 500,
+  "n_train_rows": 500,
+  "split_seed": "memoir-gym-v3-row-split",
+  "nq_seed": "memoir-gym-v3-nq-locality",
+  "outputs": {
+    "data/zsre_stream/edits.jsonl": "c7cf8d0cae92c362117412a551212dfa1ef1dea2047b11ec11b785075ff1f849",
+    "data/zsre_stream/background.jsonl": "ea8e2688f1d021e990553e083374634583b23ad32700f47f6904822316d7b82e",
+    "data/zsre_stream/train_eval.jsonl": "cf9483c646eb4ab616482ca5133375b05de9d2a8d8efeab16b64926131af4d09",
+    "eval/test/test_eval.jsonl": "9b3bf4db2a08e2ef44d62462ac8e41ea1f98d13148546b77b2df222469bdf020"
+  }
+}

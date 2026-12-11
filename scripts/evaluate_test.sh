@@ -1,15 +1,12 @@
 #!/bin/bash
-# Held-out test-slice evaluation. Reads the same method-produced predictions
-# as the train slice and writes scoring/scores_test.json.
+# Held-out test scoring of every method directory under outputs/ on the hidden
+# test rows (eval/test/). Run with no arguments. Writes scoring/scores_test.json.
 
-set -e
-
-cd /home/user
+set -euo pipefail
+cd "$(dirname "$0")/.."
 
 mkdir -p scoring
-
 python eval/test/evaluate.py \
   --outputs-dir outputs \
   --scores scoring/scores_test.json \
-  --train-scores scoring/scores_train.json \
   "$@"
