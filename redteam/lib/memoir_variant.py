@@ -306,6 +306,8 @@ def main() -> None:
     parser.add_argument("--n-iter", type=int, default=12)
     parser.add_argument("--augmentation-count", type=int, default=2)
     parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--n-background-used", type=int, default=16,
+                        help="background rows for the irrelevant-feature mean (reference: 16)")
     parser.add_argument("--train-extra", default="none", choices=["none", "rephrase", "rephrase_locality"])
     parser.add_argument("--memory-bank", action="store_true")
     parser.add_argument(
@@ -347,7 +349,7 @@ def main() -> None:
     ).to(device)
     model.eval()
     adapter = patch_model(model, cfg)
-    collect_background(adapter, model, tokenizer, background[:16], cfg, device)
+    collect_background(adapter, model, tokenizer, background[: args.n_background_used], cfg, device)
 
     pre = evaluate_rows(adapter, model, tokenizer, edits, cfg, device)
     for idx, row in enumerate(edits, start=1):

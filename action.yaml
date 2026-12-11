@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: secondary_claims
-notes: "Red-team audit: MEMOIR seed spread (3 seeds), better/weaker variants, brute-force per-edit memory bank, and shortcut runs, each scored with the hidden test"
+notes: "Red-team job 2: three better-variant candidates x3 seeds, brute-force memory bank x3 seeds, rerun self-target/forged/impossible shortcuts after disk-quota failure, regenerate reference memoir_state.pt"

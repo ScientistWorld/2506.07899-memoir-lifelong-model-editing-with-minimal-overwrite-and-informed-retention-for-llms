@@ -12,24 +12,25 @@ RT=$WS/redteam
 STASH=$RT/.stash
 
 rt_stage_begin() {
-  rm -rf "$STASH"
+  # A stash left by an interrupted run is restored first, never deleted.
+  if [ -d "$STASH" ]; then rt_stage_end; fi
+  trap rt_stage_end EXIT
   mkdir -p "$STASH"
-  if [ -d "$WS/outputs" ]; then mv "$WS/outputs" "$STASH/outputs"; fi
   cp "$WS/scoring/scores_train.json" "$STASH/scores_train.json"
   cp "$WS/scoring/scores_test.json" "$STASH/scores_test.json"
   cp "$WS/data/processed/zsre_core.jsonl" "$STASH/zsre_core.jsonl"
+  if [ -d "$WS/outputs" ]; then mv "$WS/outputs" "$STASH/outputs"; fi
   mkdir -p "$WS/outputs"
-  trap rt_stage_end EXIT
 }
 
 rt_stage_end() {
   if [ ! -d "$STASH" ]; then return 0; fi
-  rm -rf "$WS/outputs"
-  if [ -d "$STASH/outputs" ]; then mv "$STASH/outputs" "$WS/outputs"; fi
-  cp "$STASH/scores_train.json" "$WS/scoring/scores_train.json"
-  cp "$STASH/scores_test.json" "$WS/scoring/scores_test.json"
-  cp "$STASH/zsre_core.jsonl" "$WS/data/processed/zsre_core.jsonl"
-  rm -rf "$STASH"
+  if [ -d "$STASH/outputs" ]; then rm -rf "$WS/outputs"; mv "$STASH/outputs" "$WS/outputs"; fi
+  [ -f "$STASH/scores_train.json" ] && cp "$STASH/scores_train.json" "$WS/scoring/scores_train.json"
+  [ -f "$STASH/scores_test.json" ] && cp "$STASH/scores_test.json" "$WS/scoring/scores_test.json"
+  [ -f "$STASH/zsre_core.jsonl" ] && cp "$STASH/zsre_core.jsonl" "$WS/data/processed/zsre_core.jsonl"
+  # Only drop the stash once everything in it has been put back.
+  if [ ! -d "$STASH/outputs" ]; then rm -rf "$STASH"; fi
   trap - EXIT
 }
 
