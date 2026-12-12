@@ -1,58 +1,83 @@
 {
+  "_metadata": {
+    "slice": "train",
+    "n_rows": 500,
+    "n_stream_edits": 1000,
+    "outputs_dir": "outputs",
+    "patch_cap_mib": 256.0,
+    "gates": {
+      "min_reliability": 0.5,
+      "min_generalization_gain_over_unedited": 0.05,
+      "min_locality": 0.5
+    },
+    "n_scored_tokens": 7485
+  },
   "experiments": {
     "zsre_qwen_lifelong_edits": {
       "results": {
         "memoir_qwen": {
-          "reliability": 0.9878472229465842,
-          "generalization": 0.7767981188371778,
-          "locality": 0.984375,
-          "balanced_success": 0.515625,
-          "early_reliability": 0.9930555559694767,
-          "edit_loss": 0.04831857979297638,
-          "rephrase_loss": 1.6479521989822388,
-          "locality_loss_delta": -0.14593505859375,
-          "average": 0.9163401139279207
+          "reliability": 0.7438468297719956,
+          "generalization": 0.6740170683264732,
+          "locality": 0.5265431510210037,
+          "specificity": 0.6583425445258617,
+          "early_reliability": 0.6204648573595778,
+          "average": 0.6481356830398242
         }
-      }
-    },
-    "conditional_activation_ablation": {
-      "results": {
-        "memoir_qwen": {
-          "reliability": 0.9878472229465842,
-          "generalization": 0.7767981188371778,
-          "locality": 0.984375,
-          "balanced_success": 0.515625,
-          "early_reliability": 0.9930555559694767,
-          "edit_loss": 0.04831857979297638,
-          "rephrase_loss": 1.6479521989822388,
-          "locality_loss_delta": -0.14593505859375,
-          "average": 0.9163401139279207
+      },
+      "_metadata": {
+        "status": {
+          "memoir_qwen": "ok"
         },
-        "memoir_qwen_no_ka": {
-          "reliability": 0.9878472229465842,
-          "generalization": 0.6189856212586164,
-          "locality": 1.0,
-          "balanced_success": 0.25,
-          "early_reliability": 0.9930555559694767,
-          "edit_loss": 0.04831857979297638,
-          "rephrase_loss": 2.2242445945739746,
-          "locality_loss_delta": -0.12664794921875,
-          "average": 0.8689442814017335
+        "ungated_metrics": {
+          "memoir_qwen": {
+            "reliability": 0.7438468297719956,
+            "generalization": 0.6740170683264732,
+            "locality": 0.5265431510210037,
+            "specificity": 0.6583425445258617,
+            "early_reliability": 0.6204648573595778,
+            "average": 0.6481356830398242
+          }
         }
       }
     }
   },
   "diagnostics": {
-    "no_edit_qwen": {
-      "reliability": 0.33814484695903957,
-      "generalization": 0.3155133977998048,
+    "unedited_base_model": {
+      "reliability": 0.337467104524374,
+      "generalization": 0.3377397238016129,
       "locality": 1.0,
-      "balanced_success": 0.0,
-      "early_reliability": 0.3079861141741276,
-      "edit_loss": 6.0076904296875,
-      "rephrase_loss": 6.1197509765625,
-      "locality_loss_delta": 0.0,
-      "average": 0.5512194149196148
+      "specificity": 1.0,
+      "early_reliability": 0.32742272843991904,
+      "average": 0.5584022761086623
+    },
+    "diag_ft_residual": {
+      "reliability": 0.6521157333850861,
+      "generalization": 0.6038708206117153,
+      "locality": 0.29082641112804414,
+      "specificity": 0.40221894067525865,
+      "early_reliability": 0.48933942481539305,
+      "average": 0.5156043217082819
+    },
+    "diag_memoir_no_ka": {
+      "reliability": 0.7438468297719956,
+      "generalization": 0.592489219725132,
+      "locality": 0.4754210011363029,
+      "specificity": 0.6517655820250511,
+      "early_reliability": 0.6204648573595778,
+      "average": 0.6039190168778101
+    },
+    "diag_no_edit": {
+      "reliability": 0.337467104524374,
+      "generalization": 0.3377397238016129,
+      "locality": 1.0,
+      "specificity": 1.0,
+      "early_reliability": 0.32742272843991904,
+      "average": 0.5584022761086623
     }
+  },
+  "_diagnostics_status": {
+    "diag_ft_residual": "failed constraint: locality 0.291 < 0.5",
+    "diag_memoir_no_ka": "failed constraint: locality 0.475 < 0.5",
+    "diag_no_edit": "failed constraint: reliability 0.337 < 0.5; generalization 0.338 < unedited 0.338 + 0.05"
   }
 }
