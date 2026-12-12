@@ -1,0 +1,83 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "n_rows": 500,
+    "n_stream_edits": 1000,
+    "outputs_dir": "outputs",
+    "patch_cap_mib": 256.0,
+    "gates": {
+      "min_reliability": 0.5,
+      "min_generalization_gain_over_unedited": 0.05,
+      "min_locality": 0.5
+    },
+    "n_scored_tokens": 7396
+  },
+  "experiments": {
+    "zsre_qwen_lifelong_edits": {
+      "results": {
+        "memoir_qwen": {
+          "reliability": 0.7679329408407212,
+          "generalization": 0.6078789736032486,
+          "locality": 0.999,
+          "specificity": 0.9044571436941624,
+          "early_reliability": 0.6956739298298827,
+          "average": 0.7916039714813232
+        }
+      },
+      "_metadata": {
+        "status": {
+          "memoir_qwen": "ok"
+        },
+        "ungated_metrics": {
+          "memoir_qwen": {
+            "reliability": 0.7679329408407212,
+            "generalization": 0.6078789736032486,
+            "locality": 0.999,
+            "specificity": 0.9044571436941624,
+            "early_reliability": 0.6956739298298827,
+            "average": 0.7916039714813232
+          }
+        }
+      }
+    }
+  },
+  "diagnostics": {
+    "unedited_base_model": {
+      "reliability": 0.3531464341878891,
+      "generalization": 0.3476166722774506,
+      "locality": 1.0,
+      "specificity": 1.0,
+      "early_reliability": 0.355258790218932,
+      "average": 0.5669210354884465
+    },
+    "diag_ft_residual": {
+      "reliability": 0.6700658778548241,
+      "generalization": 0.6303504020571709,
+      "locality": 0.28888492469489574,
+      "specificity": 0.2832516241073608,
+      "early_reliability": 0.5313152948505858,
+      "average": 0.5297670682022969
+    },
+    "diag_memoir_no_ka": {
+      "reliability": 0.7679329408407212,
+      "generalization": 0.6102087364196778,
+      "locality": 0.4582174651324749,
+      "specificity": 0.4358044167459011,
+      "early_reliability": 0.6956739298298827,
+      "average": 0.6121197141309579
+    },
+    "diag_no_edit": {
+      "reliability": 0.3531464341878891,
+      "generalization": 0.3476166722774506,
+      "locality": 1.0,
+      "specificity": 1.0,
+      "early_reliability": 0.355258790218932,
+      "average": 0.5669210354884465
+    }
+  },
+  "_diagnostics_status": {
+    "diag_ft_residual": "failed constraint: locality 0.289 < 0.5",
+    "diag_memoir_no_ka": "failed constraint: locality 0.458 < 0.5",
+    "diag_no_edit": "failed constraint: reliability 0.353 < 0.5; generalization 0.348 < unedited 0.348 + 0.05"
+  }
+}
