@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: secondary_claims
-notes: "Hardening job 2 (hardening/calibrate.sh, ~40 min): round 1 showed the paper's LLaMA-3 tau=0.40 is miscalibrated for Qwen2.5-1.5B (locality 0.505; the paper sets tau per backbone, 0.40-0.46). This job selects tau on the PUBLIC train slice only (eval/train scorer, tau grid 0.42-0.65 over three training seeds, gym rank objective, gates) and trains two alternative paper settings (70 iterations per edit; literal k=4096) for comparison on train. Hidden test unused."
+notes: "Hardening job 3 (final, hardening/run_all.sh, ~1.2 h): tau default set to 0.50, selected on the public train slice in job 2 (pooled over 3 seeds; 70 iterations and k=4096 were worse on train, so the paper's LLaMA-3 settings 30 it / k-matched 2560 stay). Smoke test; reference + diagnostics retrained from final code; seeds 1/2, TopK, train-visible shortcut, candidate better variants (15 iterations x3 seeds, no weight decay, cosine-select); tau grid incl. the old 0.40; all shortcut checks; analysis; validate."
