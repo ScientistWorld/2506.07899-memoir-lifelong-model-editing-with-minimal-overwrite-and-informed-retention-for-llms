@@ -17,11 +17,11 @@
       "results": {
         "memoir_qwen": {
           "reliability": 0.7679329408407212,
-          "generalization": 0.655627386212349,
-          "locality": 0.9882650793790817,
-          "specificity": 0.7061492086350918,
+          "generalization": 0.6078789736032486,
+          "locality": 0.999,
+          "specificity": 0.9044571436941624,
           "early_reliability": 0.6956739298298827,
-          "average": 0.8039418021440506
+          "average": 0.7916039714813232
         }
       },
       "_metadata": {
@@ -31,11 +31,11 @@
         "ungated_metrics": {
           "memoir_qwen": {
             "reliability": 0.7679329408407212,
-            "generalization": 0.655627386212349,
-            "locality": 0.9882650793790817,
-            "specificity": 0.7061492086350918,
+            "generalization": 0.6078789736032486,
+            "locality": 0.999,
+            "specificity": 0.9044571436941624,
             "early_reliability": 0.6956739298298827,
-            "average": 0.8039418021440506
+            "average": 0.7916039714813232
           }
         }
       }
