@@ -45,6 +45,18 @@ N_TEST = 500
 SPLIT_SEED = "memoir-gym-v3-row-split"
 NQ_SEED = "memoir-gym-v3-nq-locality"
 MAX_NQ_ANSWER_WORDS = 6
+SPEC_SEED = "memoir-gym-v3-specificity-template"
+# KnowEdit's relation-specificity prompts are all statements "The <rel> of <subj> is",
+# while every edit, paraphrase and locality prompt is a question; a router could
+# then switch the memory off for anything not ending in "?" and gain specificity
+# for free. They are therefore rewritten as questions, with templates that ZsRE
+# edit prompts themselves use, chosen per row with a fixed seed.
+SPEC_TEMPLATES = (
+    "What is the {rel} of {subj}?",
+    "What was the {rel} of {subj}?",
+    "Which was the {rel} of {subj}?",
+    "The {rel} of {subj} is what?",
+)
 
 
 def fetch(url: str, path: Path) -> Path:
@@ -63,6 +75,15 @@ def first_text(value) -> str:
     if isinstance(value, list):
         return str(value[0]).strip() if value else ""
     return str(value).strip()
+
+
+def question_form(statement: str, row_id: int) -> str:
+    """'The <rel> of <subj> is' -> one of SPEC_TEMPLATES (deterministic per row)."""
+    s = statement.strip()
+    assert s.startswith("The ") and s.endswith(" is") and " of " in s, s
+    rel, subj = s[len("The "):-len(" is")].split(" of ", 1)
+    tpl = random.Random(f"{SPEC_SEED}:{row_id}").choice(SPEC_TEMPLATES)
+    return tpl.format(rel=rel, subj=subj)
 
 
 def write_jsonl(path: Path, rows: list[dict]) -> None:
@@ -89,7 +110,7 @@ def main() -> None:
             "prompt": it["prompt"].strip(),
             "target_new": first_text(it["target_new"]),
             "rephrase_prompt": str(it["rephrase_prompt"]).strip(),
-            "specificity_prompt": spec["prompt"].strip(),
+            "specificity_prompt": question_form(spec["prompt"], idx),
             "specificity_answer": first_text(spec["ground_truth"]),
         }
         for key in ("prompt", "target_new", "rephrase_prompt", "specificity_prompt", "specificity_answer"):
