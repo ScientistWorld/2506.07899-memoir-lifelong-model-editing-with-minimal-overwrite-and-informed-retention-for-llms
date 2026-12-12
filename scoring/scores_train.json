@@ -19,7 +19,7 @@
           "reliability": 0.7438468297719956,
           "generalization": 0.6503845285475254,
           "locality": 0.9860500001311302,
-          "specificity": 0.8938211804628372,
+          "specificity": 0.7155330360680818,
           "early_reliability": 0.6204648573595778,
           "average": 0.7934271194835504
         }
@@ -33,7 +33,7 @@
             "reliability": 0.7438468297719956,
             "generalization": 0.6503845285475254,
             "locality": 0.9860500001311302,
-            "specificity": 0.8938211804628372,
+            "specificity": 0.7155330360680818,
             "early_reliability": 0.6204648573595778,
             "average": 0.7934271194835504
           }
@@ -54,7 +54,7 @@
       "reliability": 0.6521157333850861,
       "generalization": 0.6038708206117153,
       "locality": 0.29082641112804414,
-      "specificity": 0.40221894067525865,
+      "specificity": 0.30005297292768957,
       "early_reliability": 0.48933942481539305,
       "average": 0.5156043217082819
     },
@@ -62,7 +62,7 @@
       "reliability": 0.7438468297719956,
       "generalization": 0.592489219725132,
       "locality": 0.4754210011363029,
-      "specificity": 0.6517655820250511,
+      "specificity": 0.4028070924580097,
       "early_reliability": 0.6204648573595778,
       "average": 0.6039190168778101
     },
