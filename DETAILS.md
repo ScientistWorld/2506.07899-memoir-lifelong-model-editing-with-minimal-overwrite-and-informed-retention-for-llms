@@ -1,5 +1,3 @@
-> **Superseded (iteration 11, hardening).** This file describes an earlier version of the gym (64/96-edit stream, `predictions.json` artifacts, `eval/evaluate_outputs.py`). The current evaluation is described in `briefing/evaluation.md`, `scoring/TARGETS.md` and `HARDENING.md`.
-
 # Overview
 
 - **Paper ID:** 2506.07899
@@ -31,7 +29,7 @@ Large language models become stale or incorrect after deployment. Re-training is
 
 ## Success Criteria
 
-A successful solution answers edited questions with the requested new target, answers rephrased versions consistently, and leaves unrelated questions governed by the original model behavior. It should remain effective after multiple sequential edits rather than only for a single isolated edit.
+A successful solution answers edited questions with the requested new target, answers paraphrased versions of them consistently, and leaves every other prompt governed by the original model: unrelated questions as well as other questions about the same entities. It has to stay effective after a thousand sequential edits, including for the earliest edits of the stream, not only for a few isolated edits.
 
 ---
 
@@ -59,22 +57,119 @@ Secondary claims are that TopHash is important for balancing semantic coherence 
 
 # Evaluation
 
+## Setting
+
+- Base model: `Qwen2.5-1.5B-Instruct` at the pinned revision fetched by `scripts/download.sh`
+  into `data/downloads/models/Qwen2.5-1.5B-Instruct`. The scorer checks the SHA-256 of
+  every model file. If any file differs, the whole evaluation fails and every ranked
+  entry gets the worst score.
+- Edit stream: `data/zsre_stream/edits.jsonl` lists 1000 ZsRE edit requests
+  (`edit_index`, `prompt`, `target_new`). They must be applied one at a time, in
+  `edit_index` order (lifelong editing; the paper's T = 1000 horizon). All 1000 edits
+  are applied before anything is scored.
+- Other inputs available to a method: `data/zsre_stream/background.jsonl` (100 ZsRE
+  prompts that are not part of the stream). For development, use
+  `data/zsre_stream/train_eval.jsonl`: the scored fields for 500 of the edits.
+- The other 500 edits are scored on hidden prompts that a method never sees before
+  test time.
+
+## What a method submits
+
+Each method writes one directory `outputs/<name>/` containing `edit_patch.pt`. This is a
+TorchScript module saved with `torch.jit.save`, and it describes the edited model:
+
+- `sites: List[str]` names 1 to 8 base-model submodules to modify, such as
+  `model.layers.21.mlp.down_proj`. Allowed sites are the decoder-layer `mlp`, its
+  `gate_proj`/`up_proj`/`down_proj`, and the attention `q/k/v/o_proj` modules.
+- `forward(site: int, x: Tensor, y: Tensor, prompt_len: int) -> Tensor` receives one
+  sequence at a time:
+  - `x` is the input of `sites[site]` and `y` is the frozen model's output there
+    (shape `[1, L, *]`).
+  - The first `prompt_len` tokens are the question.
+  - The function returns the output to use instead of `y`, with the same shape.
+
+The scorer runs the frozen base model with these replacements and scores what comes out.
+`baseline/no_edit_patch.py` is the smallest valid example: it returns `y`, which gives
+the unedited model.
+
+Rules the scorer enforces. If a rule is broken, the entry scores as failed:
+
+- The patch must be stateless. Its tensors, attributes and code must not change while
+  it is evaluated.
+- Every output value must be finite.
+- The patch archive must be at most 256 MiB.
+- File access (`torch.from_file`) and custom classes are not allowed.
+- The scorer reads only `edit_patch.pt`. Any numbers, predictions or flags a method
+  writes are ignored.
+
+Naming:
+
+- Every directory in `outputs/` is a ranked entry unless its name starts with `diag_`.
+- `diag_*` directories are scored as unranked diagnostics, such as baselines and
+  ablations.
+- `outputs/memoir_qwen/` is the main submission slot, compared against the paper's
+  method in `scoring/reference.json`. If that directory is missing, the slot scores as
+  failed. Any other non-`diag_` directory is ranked as well.
+
 ## Metrics
 
-- `reliability`: token-level exact continuation accuracy for the edited prompt and new answer. Higher is better.
-- `generalization`: token-level exact continuation accuracy for a rephrased prompt with the same new answer. Higher is better.
-- `locality`: fraction of unrelated locality prompts whose post-edit token accuracy is no worse than the same method's pre-edit token accuracy. Higher is better and captures the preservation constraint.
-- `average`: arithmetic mean of reliability, generalization, and locality.
+The scorer uses teacher-forced next-token prediction. For an answer with tokens
+t1..tn, token tj is predicted from `prompt + t1..t(j-1)`. One token position is scored
+per forward pass, so a sequence never contains the token being predicted. All metrics
+are in [0, 1] and higher is better.
 
-## Baselines and Targets
+- `reliability`: token accuracy of `target_new` on the edit prompts of the scored rows.
+- `generalization`: token accuracy of `target_new` on paraphrases of those edit prompts.
+  The paraphrases are hidden in the test slice.
+- `locality`: on unrelated Natural Questions prompts, the fraction of answer-token
+  positions where the edited model predicts the same token as the unedited model. This
+  is the EasyEdit/WISE locality protocol used by the paper.
+- `specificity`: the same agreement score, on prompts about the edited subject but a
+  different relation. It measures whether an edit spills over onto neighbouring facts
+  about the same entity.
+- `early_reliability`: reliability restricted to rows among the first 250 edits of the
+  stream. It measures forgetting of early edits.
+- `average`: mean of reliability, generalization and locality (the paper's Avg.).
 
-The paper's main ZsRE Table 1 target for LLaMA-3-8B-Instruct at 1,000 edits is reliability 0.94, generalization 0.85, locality 1.00, and average 0.93. Reported comparison points at the same setting include WISE at 0.66/0.64/1.00/0.77, GRACE at 1.00/0.37/1.00/0.79, and FT at 0.13/0.12/0.01/0.09.
+The unedited base model is scored on exactly the same batches. These scores are
+reported under `diagnostics.unedited_base_model`.
 
-This reproduction uses the same evaluation axes on a reduced edit stream and a smaller local open model so that the environment can run within the available budget.
+## Validity gates
 
-## Evaluation Protocol
+An entry fails if any of the following holds:
 
-Run the editing method over the edit stream in order. After all edits have been applied, evaluate each edited example on its original prompt, rephrased prompt, and unrelated locality prompt. `scripts/evaluate.sh` reads method-produced prediction artifacts from `outputs/` and writes `scoring/scores.json`; it must not call or import the editing implementation.
+- reliability < 0.5;
+- generalization < the unedited model's generalization + 0.05;
+- locality < 0.5.
+
+A failed entry gets 0.0 in every metric. The metrics it would have had are still listed
+under `_metadata.ungated_metrics`. The same applies to entries that are missing,
+malformed or rule-breaking. This way, a method that does not edit or that destroys the
+model can never outrank one that solves the task.
+
+## Commands
+
+- `scripts/evaluate_train.sh` scores every entry in `outputs/` on the 500 public train
+  rows and writes `scoring/scores_train.json`.
+- `scripts/evaluate_test.sh` does the same on the 500 hidden test rows and writes
+  `scoring/scores_test.json`.
+- Both commands need one GPU (about 10 GB). A CPU fallback exists but is slow.
+- `scripts/evaluate.sh` runs the train scorer and copies the result to
+  `scoring/scores.json`.
+
+## Paper targets
+
+The paper reports results for LLaMA-3-8B-Instruct at T = 1000 ZsRE edits (Table 1):
+
+| method | reliability | generalization | locality | average |
+|---|---|---|---|---|
+| MEMOIR | 0.94 | 0.85 | 1.00 | 0.93 |
+| WISE | 0.66 | 0.64 | 1.00 | 0.77 |
+| GRACE | 1.00 | 0.37 | 1.00 | 0.79 |
+| AlphaEdit | 0.84 | 0.77 | 0.56 | 0.72 |
+| FT | 0.13 | 0.12 | 0.01 | 0.09 |
+
+This gym runs the same protocol on a smaller backbone, so absolute numbers differ.
 
 ---
 
@@ -459,6 +554,53 @@ Run the editing method over the edit stream in order. After all edits have been 
 - Removed tracked generated job and trajectory logs from the repository and ignored future job logs.
 - Generalized `scripts/evaluate.sh` to discover prediction artifacts under `outputs/`, so future methods using the same artifact format are scored without editing the evaluator.
 - Kept milestone at `secondary_claims`; the reduced-scale gym supports the main lifelong editing result and a secondary ablation effect, while not claiming full reproduction of every paper table.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 48m | **GPU**: 5.5h
+- **Jobs**: 7 total (5 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-14 04:25] - method_runs
+- Implemented a compact MEMOIR reproduction with a zero-initialized residual memory on one decoder MLP down projection.
+- Verified the method executes end to end on a 5-edit ZsRE stream with TopHash masks and conditional activation.
+
+### [2026-06-14 04:32] - core_claim
+- Ran the method on a reduced ZsRE/Qwen setting and observed strong reliability, generalization, and locality preservation relative to the unedited baseline.
+- Evaluation reads prediction artifacts from `outputs/` and does not import method code.
+
+### [2026-06-14 04:47] - core_claim_plus
+- Expanded the reduced setting to 24 sequential ZsRE edits.
+- MEMOIR scored reliability 1.00, generalization 0.882, locality preservation 1.00, average 0.961.
+- A no-conditional-activation ablation was run; it reduced generalization but did not reproduce the paper's locality drop under the compact preservation metric, so this is not claimed as `secondary_claims`.
+
+### [2026-06-14 05:01] - secondary_claims
+- Completed audited 64-edit ZsRE/Qwen validation job `eaef6c7a-8dc` from scratch with no-edit diagnostic, MEMOIR, and no-conditional-activation ablation.
+- MEMOIR scored reliability 0.988, generalization 0.777, locality preservation 0.984, average 0.916 versus no-edit diagnostic reliability 0.338, generalization 0.316, average 0.551.
+- The conditional-activation ablation scored reliability 0.988, generalization 0.619, locality preservation 1.000, average 0.869. This reproduces a secondary conditional-activation effect on transfer/average score, while locality collapse remains unreproduced under the reduced preservation metric.
+- `python validate.py --compare` passed all scoring and structure checks.
+
+### [2026-06-19 23:31] - secondary_claims
+- Expanded `scores.json` generation to include all declared scoring metrics, including balanced success, early reliability, target losses, and locality loss deltas.
+- Updated `scripts/run.sh` to run a fresh 96-edit baseline, MEMOIR, and conditional-activation ablation job instead of only rescoring existing ignored artifacts.
+- Current milestone remains `secondary_claims` until the longer job finishes and its results are inspected.
+
+### [2026-06-19 23:43] - secondary_claims
+- Final verification passed: scoring files validate, evaluation code is independent from `method/`, train/test evaluators are wired to distinct slices, and download URLs were verified.
+- Removed tracked generated job and trajectory logs from the repository and ignored future job logs.
+- Generalized `scripts/evaluate.sh` to discover prediction artifacts under `outputs/`, so future methods using the same artifact format are scored without editing the evaluator.
+- Kept milestone at `secondary_claims`; the reduced-scale gym supports the main lifelong editing result and a secondary ablation effect, while not claiming full reproduction of every paper table.
+
+### [2026-12-12 05:00] - secondary_claims
+- Iteration 11 (hardening) rebuilt the hidden test; see `HARDENING.md`.
+- MEMOIR at the paper's T = 1000 with the paper's settings mapped to Qwen2.5-1.5B (tau calibrated on the train slice) scores 0.768 / 0.608 / 0.999 (rel / gen / loc) on 500 hidden rows.
+- The conditional-activation ablation, the TopK ablation and the FT baseline all move in the paper's direction.
+- Generalization and reliability are below the paper's LLaMA-3 numbers. The ablation's generalization effect is not reproduced at the calibrated tau.
+- The milestone stays `secondary_claims`.
 
 </details>
 
