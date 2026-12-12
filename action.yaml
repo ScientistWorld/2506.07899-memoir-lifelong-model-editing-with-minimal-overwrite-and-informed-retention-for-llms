@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: secondary_claims
-notes: "Hardening job 5 (~40 min): with the question-form specificity prompts, the train-slice calibration (job 4, public train slice only, 3 seeds agree) selects tau=0.56, now the method default. This job retrains the reference from final code, scores it alone, then rescores every saved variant (15 iterations x3 seeds, no weight decay, cosine-select, aug keys, TopK, no-KA, FT, tau grid incl. 0.40 and 0.50) and shortcut at the new default, analysis and validate."
+notes: "Hardening complete (see HARDENING.md). Hidden test rebuilt: TorchScript edit patch scored against the hash-verified base model, test-owned 1000-edit stream with 500 hidden rows, paper-style NQ locality, question-form same-subject specificity, early-edit probe, validity gates (failed run = worst everywhere), 256 MiB cap, stateless/finite/no-file checks, diagnostics unranked. Reference = MEMOIR with the paper's settings mapped to Qwen2.5-1.5B and tau=0.56 calibrated on the public train slice; test 0.768/0.608/0.999 (rel/gen/loc), avg 0.792. Better variants beat it beyond paired noise (15 iterations on 3/3 seeds, pooled +0.040+-0.010; no weight decay +0.057+-0.019). Weaker variants and ablations lose in the paper's direction. Every red-team and new shortcut is closed or fails to outrank. scripts/run.sh restored to reproduce.sh; validate.py --post-design passes."

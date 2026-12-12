@@ -17,8 +17,10 @@ Metrics:
   prompts. Paper: 0.85.
 - `locality` (constraint): token agreement with the unedited model on unrelated Natural
   Questions prompts. Paper: 1.00.
-- `specificity` (constraint, headroom): the same agreement on other-relation prompts
+- `specificity` (constraint, headroom): the same agreement on other-relation questions
   about the edited subjects, the RippleEdits-style probe of the paper's Appendix B.5.
+  The questions are KnowEdit relation-specificity prompts rewritten in ZsRE question
+  form.
   The paper reports 0.59 for its method in the T = 100 RippleEdits setting, kept under a
   `_` key in `reference.json`.
 - `early_reliability` (benefit): reliability on edits from the first quarter of the

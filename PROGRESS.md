@@ -2,20 +2,33 @@
 
 ## Current Milestone
 
-- Current claimed milestone: `secondary_claims`.
-- The compact reproduction supports the core MEMOIR claim on more than one reduced edit-count setting. The conditional-activation ablation is implemented and scored; it reproduces a secondary degradation in paraphrase generalization and average score when selective activation is removed, although locality does not drop under the reduced preservation metric.
-- Final verification kept the milestone at `secondary_claims`. The packaged scores are based on the audited 64-edit reduced-scale run.
+- The current claimed milestone is `secondary_claims`.
+- MEMOIR is reproduced at the paper's T = 1000 ZsRE horizon on Qwen2.5-1.5B-Instruct. It reproduces the paper's main balance claim and two ablation directions (conditional activation and TopHash), plus the FT collapse. Absolute reliability and generalization are below the LLaMA-3 numbers.
+- The packaged scores come from the final iteration-11 reference run (`scripts/reproduce.sh`).
 
-## Iteration 11 (hardening, 2026-12-11) - in progress
+## Iteration 11 (hardening, 2026-12-11/12) - done
 
-The gym was rebuilt so that the hidden test rewards editing quality. See `HARDENING.md` (written after the hardening job) for details.
+The hidden test was rebuilt so that it rewards editing quality. Full details, with before and after numbers, are in `HARDENING.md`.
 
-- Scale restored to the paper's T = 1000 ZsRE edits. The method uses the paper's settings mapped to Qwen2.5-1.5B: layer 21, k = 2560 of 8960, tau 0.4, SGD lr 1.0, 30 iterations, 10 self-generated prefixes.
-- Methods submit a TorchScript edit patch. The scorers recompute everything with the hash-verified base model.
-- Locality follows the paper's protocol (agreement with the unedited model on NQ prompts). Same-subject specificity and an early-edit forgetting probe were added.
-- Scoring is gated (failed runs get the worst values). Baselines and the ablation are unranked diagnostics.
+- **Scale and settings.** The paper's T = 1000 ZsRE stream, with 500 hidden test rows and 500 public train rows. The paper's settings are mapped to Qwen2.5-1.5B:
+  - edited layer 21;
+  - k = 2560 of 8960;
+  - SGD lr 1.0, gradient clip 1.0, 30 iterations;
+  - 10 self-generated prefixes;
+  - tau = 0.56, calibrated on the public train slice (the paper sets tau per backbone).
+- **Scoring.** Methods submit a TorchScript edit patch, and the scorers recompute every metric with the hash-verified base model. Locality follows the paper (agreement with the unedited model on NQ prompts). Same-subject specificity (question form) and an early-edit forgetting probe were added. Scoring is gated, and baselines and ablations are unranked diagnostics.
+- **Final hidden-test reference.** Reliability 0.768, generalization 0.608, locality 0.999, specificity 0.904, early reliability 0.696, average 0.792.
+- **Paper claims reproduced in direction.**
+  - Conditional activation: locality 0.999 vs 0.458 without it.
+  - TopHash vs TopK: -0.047 +- 0.023 raw for TopK.
+  - FT collapse: locality 0.289.
+- **Paper claim not reproduced.** The ablation's generalization effect does not appear at the calibrated tau.
+- **Better variants beat the reference beyond paired noise.** 15 iterations per edit wins on 3/3 seeds. Removing weight decay: +0.057 +- 0.019.
+- **Shortcuts.** Every shortcut found by the red team, and every new one, is now closed or fails to outrank the reference.
 
-## What Works
+## History before iteration 11 (superseded; files named below no longer exist)
+
+### What Worked
 
 - Paper analysis is complete for the main ZsRE lifelong editing claim.
 - `data/prepare_zsre.py` converts the verified KnowEdit ZsRE JSON file into a compact sequential edit stream.
@@ -24,7 +37,7 @@ The gym was rebuilt so that the hidden test rewards editing quality. See `HARDEN
 - `baseline/no_edit_qwen.py` runs independently of `method/` and writes the same prediction artifact schema for comparison.
 - `python validate.py --compare` passes after the 64-edit validation job.
 
-## Results
+### Results (old 64-edit gym)
 
 - Audit on 2026-06-14 confirmed the implementation is a reduced-scale but real MEMOIR pipeline rather than a surrogate: residual memory on one MLP projection, TopHash masking, sequential residual-only SGD edits, and stored-mask conditional activation are present.
 - Audit checks passed locally: `bash scripts/evaluate.sh`, `python validate.py --compare`, Python compilation, method/eval separation, and 64-edit ZsRE preparation.
@@ -40,17 +53,17 @@ The gym was rebuilt so that the hidden test rewards editing quality. See `HARDEN
 - Updated `eval/evaluate_outputs.py` so `scores.json` now includes every declared gym metric: balanced success, early reliability, edit loss, rephrase loss, and locality loss delta in addition to reliability, generalization, locality, and average.
 - Final verification generalized `scripts/evaluate.sh` to score all compatible method outputs discovered under `outputs/`, rather than hardcoding this reproduction's method names.
 
-## Remaining
+### Remaining (old)
 
 - The compact gym is packaged and validated at `secondary_claims`.
 - Stronger secondary evidence after that would require a less saturated locality metric, a harder irrelevant-prompt setup, TopHash ablations, longer edit streams, or other datasets such as SelfCheckGPT and RippleEdits.
 
-## Issues
+### Issues (old)
 
 - The original LLaMA-3-8B 1,000-edit setting is larger than this compact gym. The packaged reproduction uses Qwen2.5-1.5B-Instruct and 64 ZsRE edits by default.
 - The conditional-activation ablation does not reproduce the paper's locality degradation because locality is scored as preservation against pre-edit behavior in this reduced setting, where the unedited model often does not know the irrelevant target.
 
-## Deviations from Paper
+### Deviations from Paper (old gym; see HARDENING.md for the current ones)
 
 - Model: the paper's main ZsRE result uses LLaMA-3-8B-Instruct; this reproduction uses the locally available Qwen2.5-1.5B-Instruct decoder model for the initial budgeted run.
 - Scale: the paper reports up to 1,000 ZsRE edits in Table 1; the packaged default uses 64 edits, 8 SGD iterations per edit, top-k 1024, and 1 augmentation prefix.

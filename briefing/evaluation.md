@@ -50,8 +50,9 @@ Naming:
 - Every directory in `outputs/` is a ranked entry unless its name starts with `diag_`.
 - `diag_*` directories are scored as unranked diagnostics, such as baselines and
   ablations.
-- The paper's method is expected under `outputs/memoir_qwen/`. If that directory is
-  missing, it scores as failed.
+- `outputs/memoir_qwen/` is the main submission slot, compared against the paper's
+  method in `scoring/reference.json`. If that directory is missing, the slot scores as
+  failed. Any other non-`diag_` directory is ranked as well.
 
 ## Metrics
 

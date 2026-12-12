@@ -1,8 +1,6 @@
 #!/bin/bash
-# Compute-job entry point. Iteration 11 (hardening), job 5: tau default 0.56
-# (train-slice calibration with question-form specificity prompts); reference
-# retrained from final code; every saved variant/shortcut rescored at that tau.
-# Afterwards this file reverts to `bash scripts/reproduce.sh`.
-set -uo pipefail
+# Compute-job entry point: reproduce the reference end to end (MEMOIR on the
+# 1000-edit stream + diagnostics, then train and hidden-test scoring).
+set -euo pipefail
 cd /home/user
-bash hardening/run_all.sh
+bash scripts/reproduce.sh

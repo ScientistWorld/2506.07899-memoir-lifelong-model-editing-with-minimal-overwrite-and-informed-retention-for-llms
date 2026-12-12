@@ -34,5 +34,12 @@
 - Generalized `scripts/evaluate.sh` to discover prediction artifacts under `outputs/`, so future methods using the same artifact format are scored without editing the evaluator.
 - Kept milestone at `secondary_claims`; the reduced-scale gym supports the main lifelong editing result and a secondary ablation effect, while not claiming full reproduction of every paper table.
 
+### [2026-12-12 05:00] - secondary_claims
+- Iteration 11 (hardening) rebuilt the hidden test; see `HARDENING.md`.
+- MEMOIR at the paper's T = 1000 with the paper's settings mapped to Qwen2.5-1.5B (tau calibrated on the train slice) scores 0.768 / 0.608 / 0.999 (rel / gen / loc) on 500 hidden rows.
+- The conditional-activation ablation, the TopK ablation and the FT baseline all move in the paper's direction.
+- Generalization and reliability are below the paper's LLaMA-3 numbers. The ablation's generalization effect is not reproduced at the calibrated tau.
+- The milestone stays `secondary_claims`.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.
