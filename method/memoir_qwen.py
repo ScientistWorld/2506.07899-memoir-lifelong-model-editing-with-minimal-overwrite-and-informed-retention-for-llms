@@ -17,9 +17,10 @@ The paper's computation, with its settings (Appendix A.4.3) mapped to a
   whose best mask overlap is >= tau reads the memory through the matched edit's
   mask, any other prompt uses the frozen layer only (Eq. 4). The paper sets tau
   per backbone (0.40 LLaMA-3 / Mistral, 0.46 LLaMA-2, 0.45 GPT-J) and gives no
-  value for Qwen; tau = 0.50 was selected on the public train slice
-  (hardening/lib/calibrate.py, pooled over three training seeds). With the
-  LLaMA-3 value 0.40 the memory fires on about half of all unrelated prompts.
+  value for Qwen; tau = 0.56 was selected on the public train slice
+  (hardening/lib/calibrate.py, pooled over three training seeds, the gym's rank
+  objective). With the LLaMA-3 value 0.40 the memory fires on about half of all
+  unrelated prompts.
 
 Edits are applied strictly one at a time in stream order. The result is written
 as a TorchScript edit patch (``<output-dir>/edit_patch.pt``) together with the
@@ -50,7 +51,7 @@ class MemoirConfig:
     model_path: str = str(DEFAULT_MODEL_DIR)
     layer_index: int = 21
     top_k: int = 2560
-    tau: float = 0.50  # calibrated for this backbone on the train slice (see module docstring)
+    tau: float = 0.56  # calibrated for this backbone on the train slice (see module docstring)
     lr: float = 1.0
     n_iter: int = 30
     grad_clip: float = 1.0
@@ -337,7 +338,7 @@ def main() -> None:
     ap.add_argument("--n-background", type=int, default=100)
     ap.add_argument("--layer-index", type=int, default=21)
     ap.add_argument("--top-k", type=int, default=2560)
-    ap.add_argument("--tau", type=float, default=0.50)
+    ap.add_argument("--tau", type=float, default=0.56)
     ap.add_argument("--weight-decay", type=float, default=1e-5)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--device", default="auto")
